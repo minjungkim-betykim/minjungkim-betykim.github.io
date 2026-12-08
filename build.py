@@ -1,0 +1,567 @@
+"""김민정 포트폴리오 정적 사이트 빌드 스크립트.
+
+사용법:  python3 build.py
+결과물:  docs/ 폴더 (GitHub Pages에서 /docs 로 바로 배포 가능)
+
+- 사이트 정보, 경력, 프로젝트 목록은 이 파일의 데이터에서 고치면 됩니다.
+- 업무 상세 본문은 content/work/<slug>.html, 프로젝트 상세 본문은 content/projects/<slug>.html 에서 고치면 됩니다.
+"""
+import hashlib
+import html
+import re
+import shutil
+from pathlib import Path
+
+ROOT = Path(__file__).parent
+OUT = ROOT / "docs"
+# CSS·JS가 바뀌면 주소 뒤 번호도 바뀌어 브라우저가 예전 파일을 쓰지 않음
+VER = hashlib.md5(b"".join((ROOT / "assets" / f).read_bytes() for f in ("style.css", "site.js"))).hexdigest()[:8]
+
+SITE = {
+    "name": "김민정",
+    "title": "김민정 | 그로스 마케터 포트폴리오",
+    "description": "콘텐츠 기획부터 Paid Ads, CRM, 리서치까지. 데이터로 고객의 다음 행동을 설계하는 마케터 김민정의 포트폴리오입니다.",
+    "email": "yoko02020202@naver.com",
+    "instagram": "https://www.instagram.com/sty4to30/",
+    "blog": "https://blog.naver.com/sty0430",
+}
+
+# ---------------------------------------------------------------- 경력
+COMPANIES = [
+    {
+        "name": "카카오페이손해보험",
+        "accent": "purple",
+        "team": "그로스마케팅2팀",
+        "period": "2026.03 – 2026.09",
+        "intro": "휴대폰 · 자녀 · 해외여행 보험 상품의 마케팅을 담당했습니다. CRM 메시지 기획부터 광고 성과 분석, 인플루언서 협업까지 타깃과 매체별 성과를 바탕으로 전략을 세우고 실행했습니다.",
+        "work": [
+            ("kpi-crm", "💬", "CRM 메시지 운영", "타깃 세분화와 A/B 테스트로 휴대폰·자녀보험 전환 개선"),
+            ("kpi-influencer", "💃🏻", "인플루언서 협업 w. 잇섭", "208만 조회 협업 콘텐츠를 광고·CRM으로 확장"),
+            ("kpi-research", "🗒️", "리서치 & 마케팅 인사이트", "시장·소비자·경쟁사 리서치로 타깃 전략 도출"),
+            ("kpi-voc", "👁️", "VOC 모니터링", "반복되는 고객 목소리에서 상품 개선 기회 발견"),
+            ("kpi-viral", "🗣️", "커뮤니티 바이럴 운영", "해외장기체류·휴대폰·자녀보험 커뮤니티 바이럴과 전환 기여 검증"),
+        ],
+    },
+    {
+        "name": "필라이즈",
+        "accent": "green",
+        "team": "글로벌 그로스마케팅팀",
+        "period": "2025.12 – 2026.03",
+        "intro": "국내 초개인화 영양 관리 플랫폼 ‘필라이즈’와 북미 타깃 AI 식단 관리 앱 ‘mealo’의 마케팅을 담당했습니다.",
+        "work": [
+            ("pilyze-paid-ads", "📱", "퍼포먼스 광고 기획·운영", "가설 기반 소재 기획과 CPI 기준의 유지·중단·확장 판단"),
+        ],
+    },
+    {
+        "name": "카카오벤처스",
+        "accent": "orange",
+        "team": "커뮤니케이션팀",
+        "period": "2024.07 – 2025.01",
+        "intro": "포트폴리오사와 자사를 위한 브랜딩 콘텐츠를 기획·제작하고, SNS를 운영하며 데이터를 기반으로 콘텐츠를 디벨롭했습니다.",
+        "work": [
+            ("kv-branding", "💟", "브랜딩 콘텐츠 제작", "SNS·브런치·유튜브 채널의 브랜딩 콘텐츠 기획과 제작"),
+            ("kv-writing", "🔏", "신규 브런치 시리즈 ‘VC와 친해지기’", "예비 창업가 대상 브런치 시리즈 기획과 인터뷰·초안 작성"),
+        ],
+    },
+]
+
+# ---------------------------------------------------------------- 프로젝트 (노션 '참여 프로젝트' DB + 각 상세 페이지)
+# slug, 기간, 이름, 구분, 수상, 팀원수, 기여도, 역할, 한 줄 소개
+PROJECTS = [
+    ("lina", "2025.12 – 2026.01", "라이나생명 2025 청년일경험 프로그램", "대외활동", "DIGITAL INNOVATOR", 3, 40, "3인 팀 프로젝트 리더로 기획 전반과 제안서 제작 · 세 전략 중 ‘라이나라이브’ 전담", "상담 공백을 메워 체결률을 높이는 클릭투콜 전략"),
+    ("apr", "2023.08", "APR 뷰티 마케팅 공모전", "공모전", "입상", 4, 30, "기획안 디자인 총괄, 인사이트 도출과 전략 기획 참여", "메디큐브의 Z세대 인지도 확장 전략"),
+    ("banksalad", "2023.08", "뱅크샐러드 서비스기획 산학협력", "산학협력", "최우수상", 5, 30, "전략 기획 아이데이션 참여, 기획안 디자인 총괄, 최종 발표", "할인쿠폰에 게이미피케이션을 더한 ‘샐러드 키우기’"),
+    ("peacock", "2023.02", "피코크 신제품 마케팅기획 산학협력", "산학협력", "우수상", 3, 30, "상황 분석과 IMC 전략 아이데이션 참여, 최종 발표", "냉동 생지를 꾸며 먹는 디저트로, ‘크꾸’ 캠페인"),
+    ("parable", "2023.01", "연합학술제 × 패러블 엔터테인먼트", "연합학술제", "대상", 5, 20, "콘텐츠 기획 및 기획안 제작 참여", "스포티파이 신규 유튜브 채널 ‘SFY’"),
+]
+
+def exp_link(slug, root="", anchor=""):
+    """경험 하나가 들어 있는 페이지 주소 (세부 항목 페이지 + 해당 경험 위치)"""
+    sid = next(sid for _, _, subs in TOC for sid, _, slugs in subs if slug in slugs)
+    return f"{root}experience/{sid}.html#{anchor or slug}"
+
+
+# 홈 'Work' 카드 3장: (회사 이름, 이미지, 카드 제목, 연결할 경험 slug, 페이지 안 위치) — 이미지는 assets/img/ 파일명만 바꾸면 교체됨
+HOME_WORK = [
+    ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션 매출, 직전 대비 2.7배 성장에 기여", "kpi-crm", "crm-promo"),
+    ("카카오벤처스", "home-kv", "‘스타트업이 가장 투자받고 싶은 CVC’ 1위 달성에 기여", "kv-branding", ""),
+    ("필라이즈", "home-pz", "퍼포먼스 광고로 첫 유료 전환 유저 확보", "pilyze-paid-ads", ""),
+]
+
+# 업무 카드에 쓸 대표 이미지 (없으면 글자 타일로 표시)
+WORK_COVER = {
+    "kpi-crm": "kpi-crm1", "kpi-influencer": "kpi-its1",
+    "pilyze-paid-ads": "pz-ads1", "pilyze-ad-analysis": "pz-an1",
+    "kv-sns": "kv-sns-1", "kv-new-content": "kv-nc-plan", "kv-support": "kv-mk1",
+}
+
+# ---------------------------------------------------------------- 경험 분야 (About me 왼쪽 목차 = Experience 페이지 구성)
+# (분야 id, 영문 이름, [(세부 id, 한글 이름, [업무·프로젝트 slug, ...]), ...])
+TOC = [
+    ("growth", "Growth Marketing", [
+        ("ad-creative", "퍼포먼스 광고 기획", ["pilyze-paid-ads"]),
+        ("crm", "CRM 캠페인", ["kpi-crm"]),
+    ]),
+    ("insight", "Consumer Insight", [
+        ("research", "시장·소비자 리서치", ["kpi-research"]),
+        ("voc", "VOC 모니터링·분석", ["kpi-voc"]),
+    ]),
+    ("influencer", "Influencer Marketing", [
+        ("influencer-kr", "인플루언서 협업 콘텐츠 확장", ["kpi-influencer"]),
+    ]),
+    ("contents", "Content Marketing", [
+        ("viral", "커뮤니티 바이럴 콘텐츠", ["kpi-viral"]),
+        ("youtube", "유튜브 채널 콘텐츠 제안", ["parable"]),
+    ]),
+    ("brand", "Branding", [
+        ("brand-content", "브랜딩 콘텐츠 제작", ["kv-branding"]),
+        ("writing", "글쓰기 및 에디팅", ["kv-writing"]),
+    ]),
+    ("strategy", "Marketing Strategy", [
+        ("imc-peacock", "신제품 IMC 캠페인 기획", ["peacock"]),
+        ("imc-apr", "Z세대 브랜드 인지도 전략", ["apr"]),
+    ]),
+    ("service", "Service Planning", [
+        ("service-banksalad", "대출비교서비스 게이미피케이션 기획", ["banksalad"]),
+        ("tm", "TM 채널 이탈률 감소 전략 제안", ["lina"]),
+    ]),
+]
+# 목차를 바꾸며 없어진 페이지 주소 → 새 주소 (예전 링크·즐겨찾기로 들어와도 열리도록)
+OLD_SUBS = {"influencer-us": "influencer-kr", "meta-ads": "ad-creative",
+    "brand-sns": "brand-content", "brand-youtube": "brand-content", "brand-recruit": "brand-content",
+    "brand-proposal": "brand-content", "content-series": "writing",
+    "imc": "imc-peacock", "imc-frank": "imc-peacock", "imc-dca": "imc-peacock", "service-proposal": "service-banksalad",
+    "imc-maglab": "imc-peacock", "service-hanwha": "service-banksalad",
+}
+
+# 경험마다 상단에 보여줄 역할과 핵심 성과: slug → ([역할], [(핵심 수치, 설명, 보조 설명)])
+# 절대 매출액·광고비·CPA 금액은 쓰지 않고 상대적 성과만 표기
+META = {
+    "pilyze-paid-ads": (
+        ["USP 정리와 컨셉별 목적·가설·메시지 설계",
+         "이미지·영상 광고 소재 기획·제작 (인플루언서 협업 영상 재가공, AI 생성 영상)",
+         "Meta·Google 소재별 성과 추적과 유지·중단·확장 제안"],
+        [("최초", "퍼포먼스 광고를 통한 유료 전환 유저 발생", ""),
+         ("1월 2주차", "CPT(Trial당 비용) 목표 조기 달성", "목표 기한 1/31"),
+         ("약 13%↓", "No scale 영상 CPI", "Before & After 이미지 대비")]),
+    "kpi-crm": (
+        ["타깃별 메시지 소구점 기획과 A/B 테스트 설계",
+         "카카오 모먼트·GA4로 발송 성과와 퍼널 분석, 저효율 소재 교체와 고효율 타깃·메시지 확대",
+         "상품 페이지 유입 후 미가입 고객 대상 행동 기반 리타겟팅 캠페인 운영"],
+        [("2.7배", "휴대폰보험 프로모션 매출 성장에 기여", "직전 프로모션 대비"),
+         ("약 41%", "초중학생보험 캠페인 기간 자녀보험 체결 중 CRM 기여", "체결 기여 채널 1위"),
+         ("8.22%", "폴드·플립8 소구점 테스트 최고 체결률", "‘수리비 90%’ 소재")]),
+    "kpi-research": (
+        ["시장·소비자·자사 고객·경쟁사 리서치",
+         "초중학생보험 고객 서베이 문항·응답 구조 설계와 분석",
+         "리서치 결과를 숏폼 기획, 제휴 검토, 배너 문구, CRM 타깃으로 연결"],
+        [("442명", "초중학생보험 고객 서베이", "문항 직접 설계"),
+         ("54.5%", "선호 1위 문구를 실제 배너·상품 진입 페이지에 적용", "")]),
+    "kpi-voc": (
+        ["휴대폰·자녀·해외여행 보험 VOC 매일 모니터링과 공유",
+         "AI로 VOC를 분류·시각화해 보고 자료 작성",
+         "반복되는 의견을 근거로 유관부서에 개선 제안"],
+        [("1,300건+", "6개월간 확인한 고객 VOC", ""),
+         ("2건", "실제 서비스·프로모션 개선으로 이어진 제안", "")]),
+    "kpi-influencer": (
+        ["협업 미팅 참여, 콘텐츠 기획안 검토와 휴대폰보험 핵심 메시지 의견 제시",
+         "협업 콘텐츠를 활용한 Meta 광고 소재 기획·제작",
+         "협업 콘텐츠 기반 CRM 메시지 기획·제작·발송"],
+        [("209만", "협업 유튜브 콘텐츠 조회수", "캠페인 성과"),
+         ("17.83%", "협업 콘텐츠 활용 CRM 클릭률", ""),
+         ("Top 2", "Meta 배너 소재 중 클릭률·체결 순위", "")]),
+    "kpi-viral": (
+        ["지역별 커뮤니티 특성에 맞춘 정보성 바이럴 시나리오 기획",
+         "리서치 기반 원고 방향 설정, 대행사 소통과 집행 관리",
+         "콘텐츠 반응 분석, 체결·검색량 데이터와 연결한 기여 검증"],
+        [("약 32%↑", "최고 반응 콘텐츠 확산일의 일 체결", "캠페인 기간 일평균 대비"),
+         ("약 4배", "해외장기체류보험 관련 검색량", "5월 대비 8월"),
+         ("11.2만", "해외장기체류보험 바이럴 누적 조회", "")]),
+    "kv-branding": (
+        ["주간 스타트업 뉴스 기사 선정, 카드뉴스·브런치 제작 (기여도 100%)",
+         "비즈니스 팁 숏폼 제작, KV Podcast 11·12화 촬영·편집·썸네일 (기여도 100%)",
+         "패밀리 인터뷰 기획안 제작과 촬영 보조 (기여도 30%)"],
+        [("1위", "스타트업이 가장 투자받고 싶은 CVC", "재직 당해연도 · 브랜딩 콘텐츠 운영으로 기여"),
+         ("2~3배", "인지도 높은 기업 썸네일 게시물의 평균 좋아요", ""),
+         ("시리즈 최고", "담당 팟캐스트 회차 조회수", "약 3천 회 이상")]),
+    "kv-writing": (
+        ["‘VC와 친해지기’ 시리즈 기획, 자료 수집, 구성원 인터뷰, 초안 작성 (기여도 30%)"],
+        []),
+}
+# slug → (분야 id, 영문 이름) — 상세 페이지 상단 링크에 씀
+CATEGORY_OF = {slug: (cid, name) for cid, name, subs in TOC for _, _, slugs in subs for slug in slugs}
+# slug → (세부 항목 id, 한글 이름) — 상세 페이지 목차에서 지금 항목 표시
+SUB_OF = {slug: (sid, label) for _, _, subs in TOC for sid, label, slugs in subs for slug in slugs}
+
+# ---------------------------------------------------------------- 소개 페이지
+ABOUT_INTRO = [
+    "소비자의 반응을 발견하고, 콘텐츠와 마케팅 캠페인으로 연결해 성과를 만듭니다. 소비자 조사와 VOC 분석을 통해 인사이트를 찾고, 이를 바탕으로 콘텐츠와 카피를 기획하며 퍼포먼스 광고와 CRM 캠페인을 운영합니다.",
+    "금융·보험, 헬스케어 등 다양한 산업에서 콘텐츠 마케팅, 퍼포먼스 광고, CRM을 경험했습니다.\n새로운 산업과 제품을 빠르게 이해하고, 고객의 관심이 실제 행동과 전환으로 이어지는 과정을 고민합니다.",
+]
+ABOUT_PROFILE = {
+    "name": "김민정 (Minjung Kim)",
+    "email": "yoko02020202@naver.com",
+    "phone": "010-9394-8705",
+}
+# (역량, 설명)
+STRENGTHS = [
+    ("소비자 인사이트 발굴 및 분석", "설문조사, VOC, 검색 데이터와 고객 반응을 분석해 마케팅 기회와 타깃을 발견하는 역량"),
+    ("콘텐츠 및 캠페인 기획·실행", "소비자 특성에 맞는 메시지와 광고 소재를 기획하고, 콘텐츠부터 캠페인 운영까지 연결하는 역량"),
+    ("데이터 기반 성과 개선", "GA4 등 분석 도구를 활용해 광고와 CRM의 유입·클릭·전환 흐름을 측정하고 개선하는 역량"),
+]
+# 주요 성과 — 마케팅 업무 영역별: (영문 영역, [(핵심 수치, 결과 설명, 회사)])
+# 절대 매출액·광고비·CPA 금액은 쓰지 않고 상대적 성과만 표기
+RESULTS_LEAD = "소비자의 반응을 분석해 기회를 발견하고, 적합한 콘텐츠와 캠페인을 실행하며, 데이터로 성과를 개선합니다."
+RESULTS = [
+    ("CRM & Campaign", [
+        ("매출 2.7배", "휴대폰보험 프로모션에서 이전 프로모션 대비 매출 성장에 기여", "카카오페이손해보험"),
+        ("CPA 약 30%↓", "시즌성 CRM 캠페인 개선으로 기존 캠페인 대비 절감", "카카오페이손해보험"),
+        ("CTR 17%+", "고객 세그먼트별 메시지 최적화로 CRM 메시지 클릭률 달성", "카카오페이손해보험"),
+    ]),
+    ("Performance Marketing", [
+        ("첫 유료 결제", "광고 운영 초기부터 합류해, 기존에 없던 광고 유입 기반 유료 결제 성과를 처음 만듦", "Pillyze"),
+        ("CPA 약 30%↓", "광고 타깃 세분화와 소재 A/B 테스트로 기존 대비 절감", "Pillyze"),
+        ("앱 설치 500+", "K-pop 콘텐츠를 활용한 단일 광고 캠페인으로 확보", "Pillyze"),
+    ]),
+    ("Content Marketing", [
+        ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "카카오벤처스"),
+        ("응답 250+", "스타트업 창업자 대상 콘텐츠와 설문 기획으로 확보", "카카오벤처스"),
+    ]),
+    ("Consumer Insight & Analytics", [
+        ("설문 300+", "소비자 설문조사로 핵심 타깃과 상품 메시지 인사이트를 발굴해 실제 CRM 타깃·메시지 전략에 반영", "카카오페이손해보험"),
+        ("VOC 1,000+", "온라인 VOC 분석으로 고객 불편 요인을 파악해 상품 페이지 개선", "카카오페이손해보험"),
+    ]),
+]
+# (기간, 회사 / 팀, 설명)
+ABOUT_EXPERIENCE = [
+    ("2026.03 – 2026.09", "카카오페이손해보험", "그로스마케팅2팀",
+     "보험 상품의 고객 유입과 전환을 높이기 위한 CRM 캠페인 기획 및 운영. 소비자 설문조사와 VOC 분석을 통해 타깃 및 메시지 인사이트를 발굴하고, GA4 기반 전환 퍼널 분석과 캠페인 성과 개선 수행. 휴대폰보험 프로모션의 시기별·타깃별 CRM 전략 기획 및 운영."),
+    ("2025.12 – 2026.03", "Pillyze (mealo)", "글로벌 그로스마케팅팀",
+     "북미 시장 대상 헬스케어 앱의 퍼포먼스 광고 및 글로벌 마케팅 운영. Meta 광고 캠페인과 소재 A/B 테스트, 타깃 세분화를 통한 광고 효율 개선. Amplitude, Meta ads 등 분석 도구를 활용해 사용자 유입부터 온보딩까지의 이탈 구간을 분석하고 콘텐츠 및 광고 전략 개선."),
+    ("2024.07 – 2025.01", "카카오벤처스", "커뮤니케이션팀",
+     "스타트업 및 투자 포트폴리오 관련 콘텐츠 기획·제작. Weekly Startup News를 비롯해 투자사와 포트폴리오 기업의 소식을 유튜브, 인스타그램과 같은 SNS 및 브런치 콘텐츠로 제작. IT·테크 트렌드 및 SEO를 반영해 콘텐츠 제목과 썸네일 기획, 창업자 대상 설문조사 및 커뮤니케이션 업무 수행."),
+]
+
+ACTIVITIES = [
+    ("25.11 – 26.01", "라이나생명 2025 청년일경험 프로그램"),
+    ("23.12 – 24.05", "서강대 한국어교육원 한국어도우미 (요르단·헝가리)"),
+    ("22.09 – 23.08", "서강대 마케팅 학회 M.A.R.T. 38기 (Contents Manager)"),
+    ("22.08 – 22.11", "커리어잇 마케팅 서포터즈 1기"),
+    ("22.08 – 22.10", "베이커리어 서포터즈 3기"),
+    ("22.03 – 22.07", "글로벌한국학 포럼 디자인 팀원"),
+    ("22.03 – 22.06", "서강챈스 교육봉사"),
+    ("20.03 – 20.12", "로타랙트 봉사동아리"),
+]
+
+EDUCATION = [
+    ("2022.03 – 2026.08", "서강대학교 글로벌한국학과 (편입) · 3.82/4.5"),
+    ("2020.03 – 2022.02", "인천대학교 패션산업학과 (중퇴) · 4.19/4.5"),
+]
+
+CERTS = [
+    ("2026.08", "ADsP"),
+    ("2025.12", "GA4"),
+    ("2025.02", "OPIc IH"),
+    ("2024.02", "HSK 5급"),
+    ("2023.06", "컴퓨터활용능력 2급"),
+    ("2022.03", "GTQ 1급"),
+    ("2021.07", "GTQi 1급"),
+]
+
+SKILLS = [
+    ("PowerPoint", "발표 자료, 제안서 구성 및 디자인"),
+    ("Notion", "프로젝트 관리, 문서 정리, 업무 템플릿 제작"),
+    ("Figma", "카드뉴스, Paid Ads 이미지 제작"),
+    ("Photoshop · Illustrator", "GTQ·GTQi 1급 · 편집, 합성, 굿즈 제작"),
+    ("Premiere Pro", "컷편집, 자막, 숏폼 제작"),
+    ("Word · Excel", "문서 편집, 함수·차트 (컴활 2급)"),
+]
+
+# ---------------------------------------------------------------- 템플릿
+e = html.escape
+
+NAV = [("about", "About me", "about.html"), ("work", "Experience", f"experience/{TOC[0][2][0][0]}.html")]
+
+IG_ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="6.5" r="1.2" fill="currentColor"/></svg>'
+
+
+def page(title, body, root="", description=None, active="", home=False, footer=True):
+    desc = e(description or SITE["description"])
+    nav = "".join(
+        f'<a href="{root}{href}"{" class=\"on\"" if key == active else ""}>{label}</a>'
+        for key, label, href in NAV
+    )
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{e(title)}</title>
+<meta name="description" content="{desc}">
+<meta name="robots" content="noindex, nofollow"><!-- 검색엔진에 노출하지 않음: 링크를 아는 사람만 들어오게 -->
+<meta property="og:title" content="{e(title)}">
+<meta property="og:description" content="{desc}">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'>m<tspan fill='%23888' font-weight='300'>/</tspan></text></svg>">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="{root}assets/style.css?v={VER}">
+</head>
+<body class="{"home" if home else ""}">
+<header class="top">
+  <a class="logo" href="{root}index.html" aria-label="김민정 홈">minjung<i>/</i>kim</a>
+  <nav>{nav}<a class="pill" href="{"#contact" if footer else root + "about.html#contact"}">연락하기</a></nav>
+</header>
+{body}
+{FOOTER if footer else MINI_FOOTER}
+<script src="{root}assets/site.js?v={VER}"></script>
+</body>
+</html>
+"""
+
+
+FOOTER = f"""<footer class="foot" id="contact" data-theme="dark" data-snap>
+  <p class="kicker">Contact</p>
+  <p class="big">함께 일하고 싶은 사람이<br><span>되겠습니다.</span></p>
+  <ul class="links">
+    <li><a class="main" href="mailto:{SITE['email']}">메일 보내기 <small>{SITE['email']}</small></a></li>
+  </ul>
+  <p class="copy">© 2026 {SITE['name']} · 이 블로그는 PC 화면에 최적화되어 있습니다.</p>
+</footer>"""
+
+
+# Experience 페이지 맨 아래: 맨 위로 가기 + 한 줄 서명
+MINI_FOOTER = """<footer class="mini-foot">
+  <a class="to-top" href="#">Back to Top</a>
+  <p>Portfolio of Minjung Kim</p>
+</footer>"""
+
+
+def all_work():
+    for c in COMPANIES:
+        for w in c["work"]:
+            yield c, w
+
+
+def render_index():
+    period = {c["name"]: c["period"] for c in COMPANIES}
+    team = {c["name"]: c["team"].split(" · ")[0] for c in COMPANIES}
+    work_cards = "".join(
+        f'<a class="wk" href="{exp_link(link, anchor=anchor)}"><span class="media"><img src="assets/img/{img}.jpg" alt="" decoding="async"></span>'
+        f'<strong>{e(title)}</strong><span class="wk-meta"><b>{e(name)}</b> {e(team[name])}<time>{e(period[name])}</time></span></a>'
+        for name, img, title, link, anchor in HOME_WORK
+    )
+    cursor = ('<div class="cur-x" aria-hidden="true"><div class="cur-y"><div class="cur">'
+              '<svg viewBox="0 0 26 26"><path d="M4 2.6v18.6l5-4.6 3.2 7 3-1.4-3.1-6.8 6.8-.4z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
+              '<b>Minjung</b></div></div></div>')
+    body = f"""
+<main>
+<section class="hero" data-snap>
+  <h1><span class="ln">답은 늘</span><span class="ln"><span class="sel">고객의 행동 안</span>에</span><span class="ln">있다고 믿습니다.</span></h1>
+  {cursor}
+  <div class="hero-foot">
+    <p class="pc-note">이 블로그는 PC 화면에 최적화되어 있습니다.</p>
+    <span class="scroll-cue">Scroll <i></i></span>
+  </div>
+</section>
+
+<section class="teaser" data-theme="dark" data-snap>
+  <p class="label">About this blog</p>
+  <h2 class="lt-anim">Growth lives in behavior.</h2>
+</section>
+
+<section class="words" data-theme="dark" data-snap>
+  <p class="words-text"><span class="line">궁금한 건 그냥 넘기지 못합니다.</span><span class="line">왜 멈췄는지, 왜 떠났는지.</span><span class="line strong">답이 나올 때까지 데이터를 열고, 고치고, 다시 봅니다.</span></p>
+  <p class="words-tail">광고를 돌릴 때도, CRM을 운영할 때도, 콘텐츠를 만들 때도 일하는 방식은 같았습니다.</p>
+</section>
+
+<section class="works" data-snap>
+  <div class="works-head">
+    <h2>Work</h2>
+    <a class="explore" href="experience/{TOC[0][2][0][0]}.html">Explore</a>
+  </div>
+  <div class="works-grid">{work_cards}</div>
+</section>
+</main>
+"""
+    return page(SITE["title"], body, home=True)
+
+
+def toc_html(current=None):
+    """왼쪽 목차: 영문 분야(굵게) + 한글 세부 항목(얇게). 누르면 그 항목 페이지로 바로 이동 (experience/ 안에서 씀)"""
+    out = []
+    for cid, name, subs in TOC:
+        items = "".join(
+            f'<li><a href="{sid}.html"{" class=\"on\"" if sid == current else ""}>{e(label)}</a></li>'
+            for sid, label, _ in subs
+        )
+        if len(subs) == 1:  # 세부 항목이 하나뿐이면 분야 이름만 두고, 누르면 바로 그 페이지로
+            on = ' on' if subs[0][0] == current else ''
+            out.append(f'<div class="toc-g"><a class="toc-h{on}" href="{subs[0][0]}.html">{e(name)}</a></div>')
+            continue
+        out.append(f'<div class="toc-g"><a class="toc-h" href="{subs[0][0]}.html">{e(name)}</a><ul>{items}</ul></div>')
+    return f'<aside class="toc"><nav aria-label="마케팅 활동 목차">{"".join(out)}</nav></aside>'
+
+
+def render_about():
+    P = ABOUT_PROFILE
+    intro = "".join(f"<p>{e(t).replace(chr(10), '<br>')}</p>" for t in ABOUT_INTRO)
+    strengths = "".join(f"<li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in STRENGTHS)
+    results = "".join(
+        f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3><ul>'
+        + "".join(f"<li><b>{e(n)}</b><span>{e(t)}</span><small>{e(c)}</small></li>" for n, t, c in items)
+        + "</ul></div>"
+        for i, (kind, items) in enumerate(RESULTS, 1)
+    )
+    exp = "".join(
+        f'<li><time>{e(d)}</time><div><h3>{e(c)}<span> / {e(t)}</span></h3><p>{e(x)}</p></div></li>'
+        for d, c, t, x in ABOUT_EXPERIENCE
+    )
+    tel = P["phone"].replace("-", "")
+    body = f"""
+<main class="about">
+  <h1 class="page-title flush">About me</h1>
+
+  <section class="ab-intro">
+    <div class="ab-text">{intro}</div>
+    <div class="ab-profile">
+      <strong>{e(P['name'])}</strong>
+      <a href="mailto:{P['email']}">{e(P['email'])}</a>
+      <a href="tel:{tel}">{e(P['phone'])}</a>
+    </div>
+  </section>
+
+  <section class="ab-sec"><h2>Core Skills</h2><ul class="ab-strengths">{strengths}</ul></section>
+  <section class="ab-sec"><h2>Key Results</h2><p class="ab-lead">{e(RESULTS_LEAD)}</p><div class="ab-results">{results}</div></section>
+  <section class="ab-sec"><h2>Experience</h2><ul class="ab-exp">{exp}</ul></section>
+</main>
+"""
+    return page(f"About me | {SITE['name']}", body, active="about")
+
+
+def experience_items():
+    """slug → 경험 한 건의 머리말·본문 정보"""
+    out = {}
+    for c in COMPANIES:
+        for slug, emo, title, summary in c["work"]:
+            roles, results = META.get(slug, ([], []))
+            out[slug] = dict(title=title, lead=summary, info=[c["name"], c["team"], c["period"]], cover=None,
+                             roles=roles, results=results,
+                             body=(ROOT / "content" / "work" / f"{slug}.html").read_text(encoding="utf-8"))
+    for slug, period, name, kind, award, team, contrib, role, lead in PROJECTS:
+        body = (ROOT / "content" / "projects" / f"{slug}.html").read_text(encoding="utf-8")
+        out[slug] = dict(title=name, lead=lead, info=[name, kind, period], cover=f"../assets/img/pj-{slug}.jpg",
+                         roles=[role], results=[(award, f"{kind} 수상", f"팀 {team}명 · 기여도 {contrib}%")], body=body)
+    return out
+
+
+def exp_block(slug, it, heading):
+    """경험 한 건: 가운데 머리말(제목·정보·한 줄 소개) + 대표 이미지 + 본문"""
+    info_html = '<span class="dot">·</span>'.join(f"<span>{e(x)}</span>" for x in it["info"] if x)
+    cover = f'<figure class="cover"><img src="{it["cover"]}" alt="" loading="lazy"></figure>' if it["cover"] else ""
+    pages = sorted((ROOT / "assets" / "deck" / slug).glob("*.jpg"))
+    if pages:
+        n = len(pages)
+        slides = "".join(
+            f'<li><img src="../assets/deck/{slug}/{pg.name}" alt="{e(it["title"])} {k} / {n}"'
+            f'{" loading=\"lazy\"" if k > 2 else ""} width="1600" height="900"></li>'
+            for k, pg in enumerate(pages, 1))
+        cover = f"""<figure class="deck" aria-label="발표 자료 {n}장">
+      <div class="deck-view"><ul class="deck-track" tabindex="0">{slides}</ul>
+        <button class="deck-btn prev" type="button" aria-label="이전 장">‹</button>
+        <button class="deck-btn next" type="button" aria-label="다음 장">›</button></div>
+      <figcaption><span class="deck-no">1</span> / {n}</figcaption>
+    </figure>"""
+    res = "".join(f'<div><b>{e(n)}</b><span>{e(t)}</span>{f"<small>{e(x)}</small>" if x else ""}</div>'
+                  for n, t, x in it["results"])
+    res = f'<div class="res-box">{res}</div>' if res else ""
+    roles = "".join(f"<li>{e(r)}</li>" for r in it["roles"])
+    roles = f'<div class="d-role"><p class="d-label">Role</p><ul>{roles}</ul></div>' if roles else ""
+    body = re.sub(r'<h2((?: id="[^"]*")?)>((?:Campaign|Research|Content|Part) \d)', r'<h2 class="part"\1>\2', it["body"])
+    if 'class="part"' in body:  # 여러 경험 뒤에 오는 정리 섹션도 구분
+        body = body.replace("<h2>Learnings</h2>", '<h2 class="part">Learnings</h2>')
+    return f"""
+  <section class="xi" id="{slug}">
+    <header class="d-head">
+      {heading}
+      <p class="d-info">{info_html}</p>
+    </header>
+    {res}
+    {cover}
+    <article class="prose">
+{roles}
+{body}
+    </article>
+  </section>"""
+
+
+def render_experience():
+    """왼쪽 목차의 세부 항목마다 페이지 하나: experience/<세부 항목>.html"""
+    items = experience_items()
+    subs = [(cid, cname, sid, label, slugs) for cid, cname, ss in TOC for sid, label, slugs in ss]
+    for i, (cid, cname, sid, label, slugs) in enumerate(subs):
+        if len(slugs) == 1:
+            it = items[slugs[0]]
+            # 상단 제목 = 왼쪽 목차의 세부 항목 이름 (명칭 통일)
+            blocks = exp_block(slugs[0], it, f'<p class="d-kicker">{e(cname)}</p>\n      <h1>{e(label)}</h1>')
+            title = label
+        else:
+            head = f"""
+  <header class="x-head">
+    <p class="d-kicker">{e(cname)}</p>
+    <h1>{e(label)}</h1>
+    <p class="d-info">{len(slugs)}개의 경험</p>
+  </header>"""
+            blocks = head + "".join(
+                exp_block(sl, items[sl], f'<p class="x-no">{k:02d} / {len(slugs):02d}</p>\n      <h2>{e(items[sl]["title"])}</h2>')
+                for k, sl in enumerate(slugs, 1))
+            title = label
+        prev_ = subs[i - 1] if i > 0 else None
+        next_ = subs[i + 1] if i + 1 < len(subs) else None
+        pager = '<nav class="pager">'
+        pager += f'<a href="{prev_[2]}.html"><small>← {e(prev_[1])}</small>{e(prev_[3])}</a>' if prev_ else "<span></span>"
+        pager += f'<a class="r" href="{next_[2]}.html"><small>{e(next_[1])} →</small>{e(next_[3])}</a>' if next_ else "<span></span>"
+        pager += "</nav>"
+        body = f"""
+<div class="with-toc">
+{toc_html(current=sid)}
+<main class="detail">{blocks}
+  {pager}
+</main>
+</div>
+"""
+        (OUT / "experience" / f"{sid}.html").write_text(
+            page(f"{title} | {SITE['name']}", body, root="../", description=items[slugs[0]]["lead"], active="work", footer=False),
+            encoding="utf-8",
+        )
+
+
+def redirect(to, title="Experience"):
+    return (f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url={to}">'
+            f'<link rel="canonical" href="{to}"><title>{e(title)} | 김민정</title></head><body><a href="{to}">이동</a></body></html>\n')
+
+
+def main():
+    if OUT.exists():
+        shutil.rmtree(OUT)
+    for d in ("work", "projects", "experience"):
+        (OUT / d).mkdir(parents=True)
+    shutil.copytree(ROOT / "assets", OUT / "assets")
+    (OUT / ".nojekyll").write_text("")
+    (OUT / "index.html").write_text(render_index(), encoding="utf-8")
+    (OUT / "about.html").write_text(render_about(), encoding="utf-8")
+    render_experience()
+    # 예전 주소로 들어와도 새 경험 페이지로 이동
+    for old, new in OLD_SUBS.items():
+        (OUT / "experience" / f"{old}.html").write_text(redirect(f"{new}.html"), encoding="utf-8")
+    first = f"experience/{TOC[0][2][0][0]}.html"
+    for name in ("work.html", "projects.html"):
+        (OUT / name).write_text(redirect(first), encoding="utf-8")
+    for slug in CATEGORY_OF:
+        folder = "work" if any(slug == w[0] for c in COMPANIES for w in c["work"]) else "projects"
+        (OUT / folder / f"{slug}.html").write_text(redirect(exp_link(slug, "../")), encoding="utf-8")
+    print(f"빌드 완료 → {OUT}")
+
+
+if __name__ == "__main__":
+    main()
