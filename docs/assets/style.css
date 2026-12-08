@@ -411,8 +411,8 @@ img { display: block; max-width: 100%; height: auto; }
 .res-box b { display: block; font-size: 34px; font-weight: 800; line-height: 1.2; letter-spacing: -0.04em; color: var(--ink); }
 .res-box span { display: block; margin-top: 10px; font-size: 15px; line-height: 1.5; color: var(--ink); }
 .res-box small { display: block; margin-top: 6px; font-size: 13px; line-height: 1.5; color: var(--muted); }
-.prose .d-role { margin: 0 0 32px; padding-bottom: 28px; border-bottom: 1px solid var(--line); }
-.prose .d-label { margin: 0 0 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.prose .d-role { margin: 0; padding: 0; }
+.prose .d-label { margin: 0 0 14px; font-size: 17px; font-weight: 700; color: var(--ink); }
 .prose .d-role ul { margin: 0; }
 .prose .next-link { margin-top: 12px; }
 .prose .next-link a { font-weight: 600; color: var(--ink); }
@@ -505,46 +505,82 @@ html.safari.snap .foot { scroll-snap-align: end; }
   .vz-rate .fg { stroke-dashoffset: calc(100 - var(--p)); transition: none; }
 }
 
-/* ---------- About 주요 성과: 한 줄에 하나씩 크게 (위 카드형 덮어씀) ---------- */
-.ab-res { display: block; padding: 40px 0 8px; border-top: 0; }
-.ab-res:first-child { padding-top: 8px; }
-.ab-res h3 { flex-direction: row; gap: 10px; margin: 0 0 4px; font-size: 15px; color: var(--muted); font-weight: 600; }
-.ab-res h3 i { color: var(--muted); }
-.ab-res ul { display: block; }
-.ab-res li {
-  display: grid; grid-template-columns: 300px 1fr 340px; grid-template-areas: "num txt viz" "num co viz";
-  align-items: center; column-gap: 48px; row-gap: 4px; padding: 30px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
-}
-.ab-res li:first-child { border-top: 1px solid var(--line); }
-.ab-res li b { grid-area: num; font-size: 40px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; }
-.ab-res li .vz { grid-area: viz; }
-.ab-res li span { grid-area: txt; align-self: end; font-size: 16px; line-height: 1.65; color: var(--sub); }
-.ab-res li small { grid-area: co; align-self: start; margin: 0; padding: 0; font-size: 13px; color: var(--muted); }
-/* 다이어그램도 크게 */
-.ab-res .vz { height: 76px; font-size: 13px; }
-.ab-res .vz-bars { gap: 12px; }
-.ab-res .vz-bars p { grid-template-columns: 34px 1fr 52px; gap: 12px; }
-.ab-res .vz-bars i { height: 14px; border-radius: 7px; }
-.ab-res .vz-rate svg { width: 76px; height: 76px; }
-.ab-res .vz-rate circle { stroke-width: 4; }
-.ab-res .vz-rate s { font-size: 20px; }
-.ab-res .vz-dots div { gap: 7px; }
-.ab-res .vz-dots i { width: 12px; height: 12px; }
-.ab-res .vz-first i { width: 120px; }
-.ab-res .vz-first s { font-size: 18px; }
-.ab-res .vz-first b { width: 36px; height: 36px; font-size: 16px !important; }
-@media (max-width: 899px) {
-  .ab-res li { grid-template-columns: 1fr; grid-template-areas: "num" "viz" "txt" "co"; row-gap: 12px; }
-  .ab-res li b { font-size: 32px; }
-}
-
 /* ---------- About: 대제목(Core Skills · Key Results · Experience)을 가장 크게, 섹션 사이 넉넉히 ---------- */
 .about .ab-sec { padding: 112px 0 104px; }
 .about .ab-sec > h2 { margin: 0 0 40px; font-size: 44px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; }
 .about .ab-lead { margin: -24px 0 40px; }
-.ab-res li b { font-size: 30px; }
 @media (max-width: 899px) {
   .about .ab-sec { padding: 72px 0 64px; }
   .about .ab-sec > h2 { font-size: 32px; margin-bottom: 28px; }
-  .ab-res li b { font-size: 26px; }
 }
+
+/* 영상 아래 설명: 제목은 그대로, 세부 내용은 줄바꿈해 작은 회색 글씨로 */
+.prose .v-cap b { display: block; }
+.prose .v-cap span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+
+/* Key Results 카드: 회사명 대신 해당 경험 페이지로 가는 링크 */
+.ab-res li .ab-go { margin-top: auto; padding-top: 2px; width: fit-content; font-size: 13px; font-weight: 600; color: var(--sub); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); transition: color .25s, text-decoration-color .25s; }
+.ab-res li .ab-go:hover { color: var(--ink); text-decoration-color: currentColor; }
+/* 영역 이름 아래: 해당 경험 페이지 링크 */
+.ab-res { grid-template-rows: auto 1fr; }
+.ab-res > .ab-go { grid-column: 1; grid-row: 2; align-self: start; display: flex; flex-direction: column; gap: 4px; margin: 2px 0 0; }
+.ab-res > .ab-go a { width: fit-content; font-size: 13px; font-weight: 600; color: var(--sub); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--line); transition: color .25s, text-decoration-color .25s; }
+.ab-res > .ab-go a:hover { color: var(--ink); text-decoration-color: currentColor; }
+.ab-res > ul { grid-column: 2; grid-row: 1 / span 2; }
+@media (max-width: 899px) { .ab-res { grid-template-rows: none; } .ab-res > .ab-go, .ab-res > ul { grid-column: auto; grid-row: auto; } }
+
+/* ---------- 줄바꿈: 단어 중간에서 끊지 않고, 마지막 줄에 한 단어만 남지 않게 ---------- */
+.prose, .prose * { word-break: keep-all; overflow-wrap: break-word; }
+.prose p, .prose li, .prose td, .prose figcaption, .prose .v-cap span, .callout { text-wrap: pretty; }
+.prose h2, .prose h3, .prose .v-cap b { text-wrap: balance; }
+
+/* ---------- 경험 본문: 단계 흐름 (맨 위 순서) ---------- */
+.prose .steps { counter-reset: none; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; margin: 28px 0 8px; padding: 0; }
+.prose .steps li { position: relative; display: flex; flex-direction: column; gap: 4px; margin: 0; padding: 18px 20px 0 0; border-top: 2px solid var(--ink); }
+.prose .steps li::after { content: "→"; position: absolute; top: -13px; right: 6px; padding-left: 6px; background: var(--paper); font-size: 15px; line-height: 1; }
+.prose .steps li:last-child::after { content: none; }
+.prose .steps i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prose .steps b { font-size: 16px; font-weight: 700; letter-spacing: -0.02em; }
+.prose .steps span { font-size: 14px; line-height: 1.55; color: var(--sub); }
+
+/* ---------- 경험 본문: 단계 끝의 Learning → Next ---------- */
+.prose .learn { margin: 36px 0 0; padding: 22px 26px; border-radius: 12px; background: var(--soft); }
+.prose .learn p { display: grid; grid-template-columns: 76px 1fr; gap: 16px; margin: 0; font-size: 15px; line-height: 1.7; }
+.prose .learn p + p { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
+.prose .learn p > b:first-child { font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+.prose .learn p + p > b:first-child { color: var(--ink); }
+
+/* 단독 영상 */
+.prose .solo-video { max-width: 300px; margin: 28px auto; }
+.prose .solo-video .video { margin: 0 auto 12px; }
+
+@media (max-width: 899px) {
+  .prose .steps { grid-template-columns: 1fr 1fr; row-gap: 24px; }
+  .prose .steps li:nth-child(2)::after { content: none; }
+  .prose .learn p { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 소제목 바로 아래 간격 통일: 제목 다음 요소는 위 여백 없이 제목의 아래 여백(h2 14px · h3 8px)만 */
+.prose h2 + *, .prose h3 + *, .prose .d-label + * { margin-top: 0 !important; }
+/* 표로 끝나는 섹션 다음 큰 소제목은 더 넉넉히 띄움 */
+.prose table + h2:not(.part) { margin-top: 60px; }
+
+/* Role 목록과 아래 요약 박스 사이 */
+.prose .d-role + .callout { margin-top: 48px; }
+/* 큰 구분(Campaign 1·2·3) 위 여백 줄임 */
+.prose h2.part { margin-top: 62px; padding-top: 62px; }
+/* 작은 소제목(Execution · Result 등) 사이 여백 늘림 */
+.prose h3:not(.sub-part) { margin-top: 48px; }
+.prose table + h3:not(.sub-part) { margin-top: 48px; }
+
+/* 작은 업무 순서 (한 줄, 번호 + 단계명) */
+.prose .steps.steps-sm { grid-template-columns: repeat(6, 1fr); margin: 44px 0 0; }
+.prose .steps.steps-sm li { padding: 12px 14px 0 0; border-top-width: 1px; gap: 2px; }
+.prose .steps.steps-sm li::after { top: -11px; font-size: 13px; color: var(--muted); }
+.prose .steps.steps-sm i { font-size: 12px; }
+.prose .steps.steps-sm b { font-size: 14px; font-weight: 600; }
+@media (max-width: 899px) { .prose .steps.steps-sm { grid-template-columns: repeat(3, 1fr); } .prose .steps.steps-sm li:nth-child(3)::after { content: none; } }
+.kpis span { display: block; margin-top: 6px; line-height: 1.55; }
+.prose table.rank th:first-child, .prose table.rank td:first-child { width: 56px; padding-right: 0; }
+.prose table.rank .rk { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #d4d4d8; font-size: 13px; font-weight: 700; color: var(--muted); }
+.prose table.rank tr:nth-child(2) .rk { background: var(--ink); border-color: var(--ink); color: #fff; }

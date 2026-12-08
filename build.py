@@ -49,7 +49,7 @@ COMPANIES = [
         "period": "2025.12 – 2026.03",
         "intro": "국내 초개인화 영양 관리 플랫폼 ‘필라이즈’와 북미 타깃 AI 식단 관리 앱 ‘mealo’의 마케팅을 담당했습니다.",
         "work": [
-            ("pilyze-paid-ads", "📱", "퍼포먼스 광고 기획·운영", "가설 기반 소재 기획과 CPI 기준의 유지·중단·확장 판단"),
+            ("pilyze-paid-ads", "📱", "퍼포먼스 광고", "가설 기반 소재 기획과 CPA 기준의 유지·중단·확장 판단"),
         ],
     },
     {
@@ -99,7 +99,7 @@ WORK_COVER = {
 # (분야 id, 영문 이름, [(세부 id, 한글 이름, [업무·프로젝트 slug, ...]), ...])
 TOC = [
     ("growth", "Growth Marketing", [
-        ("ad-creative", "퍼포먼스 광고 기획", ["pilyze-paid-ads"]),
+        ("ad-creative", "퍼포먼스 광고", ["pilyze-paid-ads"]),
         ("crm", "CRM 캠페인", ["kpi-crm"]),
     ]),
     ("insight", "Consumer Insight", [
@@ -140,16 +140,16 @@ META = {
     "pilyze-paid-ads": (
         ["USP 정리와 컨셉별 목적·가설·메시지 설계",
          "이미지·영상 광고 소재 기획·제작 (인플루언서 협업 영상 재가공, AI 생성 영상)",
-         "Meta·Google 소재별 성과 추적과 유지·중단·확장 제안"],
+         "Meta·Google Ads 소재별 성과 추적과 유지·중단·확장 제안"],
         [("최초", "퍼포먼스 광고를 통한 유료 전환 유저 발생", ""),
-         ("1월 2주차", "CPT(Trial당 비용) 목표 조기 달성", "목표 기한 1/31"),
-         ("약 13%↓", "No scale 영상 CPI", "Before & After 이미지 대비")]),
+         ("1월 2주차", "CPA(Trial 기준) 목표 조기 달성", "목표 기한 1/31"),
+         ("500건+", "앱 설치", "단일 캠페인으로 달성")]),
     "kpi-crm": (
         ["타깃별 메시지 소구점 기획과 A/B 테스트 설계",
          "카카오 모먼트·GA4로 발송 성과와 퍼널 분석, 저효율 소재 교체와 고효율 타깃·메시지 확대",
          "상품 페이지 유입 후 미가입 고객 대상 행동 기반 리타겟팅 캠페인 운영"],
         [("2.7배", "휴대폰보험 프로모션 매출 성장에 기여", "직전 프로모션 대비"),
-         ("약 41%", "초중학생보험 캠페인 기간 자녀보험 체결 중 CRM 기여", "체결 기여 채널 1위"),
+         ("약 41%", "초중학생보험 체결 중 CRM 기여 (8/12~24)", "전체 14개 B2C 채널 중 체결 수 1위"),
          ("8.22%", "폴드·플립8 소구점 테스트 최고 체결률", "‘수리비 90%’ 소재")]),
     "kpi-research": (
         ["시장·소비자·자사 고객·경쟁사 리서치",
@@ -209,24 +209,24 @@ STRENGTHS = [
     ("콘텐츠 및 캠페인 기획·실행", "소비자 특성에 맞는 메시지와 광고 소재를 기획하고, 콘텐츠부터 캠페인 운영까지 연결하는 역량"),
     ("데이터 기반 성과 개선", "GA4 등 분석 도구를 활용해 광고와 CRM의 유입·클릭·전환 흐름을 측정하고 개선하는 역량"),
 ]
-# 주요 성과 — 마케팅 업무 영역별: (영문 영역, [(핵심 수치, 결과 설명, 회사, 다이어그램)])
+# 주요 성과 — 마케팅 업무 영역별: (영문 영역, [(핵심 수치, 결과 설명, 회사, 다이어그램, (연결할 경험 slug, 페이지 안 위치))])
 # 다이어그램: x=이전 대비 배수 막대, down=절감률 막대, rate=비율 원형, count=건수 점(1점=50건), first=0→1
 # 절대 매출액·광고비·CPA 금액은 쓰지 않고 상대적 성과만 표기
 RESULTS_LEAD = "소비자의 반응을 분석해 기회를 발견하고, 적합한 콘텐츠와 캠페인을 실행하며, 데이터로 성과를 개선합니다."
 RESULTS = [
     ("CRM & Campaign", [
-        ("매출 2.7배", "휴대폰보험 프로모션에서 이전 프로모션 대비 매출 성장에 기여", "카카오페이손해보험", ("x", 2.7)),
-        ("CPA 약 30%↓", "시즌성 CRM 캠페인 개선으로 기존 캠페인 대비 절감", "카카오페이손해보험", ("down", 30)),
-        ("CTR 17%+", "고객 세그먼트별 메시지 최적화로 CRM 메시지 클릭률 달성", "카카오페이손해보험", ("rate", 17)),
+        ("매출 2.7배", "휴대폰보험 프로모션에서 이전 프로모션 대비 매출 성장에 기여", "카카오페이손해보험", ("x", 2.7), ("kpi-crm", "crm-promo")),
+        ("CPA 약 30%↓", "시즌성 CRM 캠페인 개선으로 기존 캠페인 대비 절감", "카카오페이손해보험", ("down", 30), ("kpi-crm", "")),
+        ("CTR 17%+", "고객 세그먼트별 메시지 최적화로 CRM 메시지 클릭률 달성", "카카오페이손해보험", ("rate", 17), ("kpi-crm", "")),
     ]),
     ("Performance Marketing", [
-        ("첫 유료 결제", "광고 운영 초기부터 합류해, 기존에 없던 광고 유입 기반 유료 결제 성과를 처음 만듦", "Pillyze", ("first",)),
-        ("CPA 약 30%↓", "광고 타깃 세분화와 소재 A/B 테스트로 기존 대비 절감", "Pillyze", ("down", 30)),
-        ("앱 설치 500+", "K-pop 콘텐츠를 활용한 단일 광고 캠페인으로 확보", "Pillyze", ("count", 500)),
+        ("첫 유료 결제", "광고 운영 초기부터 합류해, 기존에 없던 광고 유입 기반 유료 결제 성과를 처음 만듦", "Pillyze", ("first", "광고 유입 유료 결제"), ("pilyze-paid-ads", "")),
+        ("CPA 약 30%↓", "광고 타깃 세분화와 소재 A/B 테스트로 기존 대비 절감", "Pillyze", ("down", 30), ("pilyze-paid-ads", "")),
+        ("앱 설치 500+", "K-pop 콘텐츠를 활용한 단일 광고 캠페인으로 확보", "Pillyze", ("count", 500), ("pilyze-paid-ads", "")),
     ]),
     ("Content Marketing", [
-        ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "카카오벤처스", ("x", 3.6)),
-        ("응답 250+", "스타트업 창업자 대상 콘텐츠와 설문 기획으로 확보", "카카오벤처스", ("count", 250)),
+        ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "카카오벤처스", ("x", 3.6), ("kv-branding", "")),
+        ("신규 시리즈 런칭", "예비 창업가 대상 브런치 시리즈 ‘VC와 친해지기’를 기획·발행해, 평소 드물던 댓글 반응과 사내외 긍정적 평가를 얻음", "카카오벤처스", ("first", "신규 브런치 시리즈"), ("kv-writing", "")),
     ]),
 ]
 # (기간, 회사 / 팀, 설명)
@@ -406,6 +406,11 @@ def toc_html(current=None):
     return f'<aside class="toc"><nav aria-label="마케팅 활동 목차">{"".join(out)}</nav></aside>'
 
 
+def exp_label(slug):
+    """경험 slug → 왼쪽 목차에 쓰는 이름"""
+    return next(label for _, _, subs in TOC for _, label, slugs in subs if slug in slugs)
+
+
 def viz_html(v):
     """About 주요 성과 카드의 작은 다이어그램 (화면에 들어오면 움직임)"""
     kind = v[0]
@@ -426,7 +431,7 @@ def viz_html(v):
         dots = "".join(f'<i style="--j:{j}"></i>' for j in range(n // 50))
         return f'<div class="vz vz-dots"><div>{dots}</div><s>● 1개 = 50건</s></div>'
     if kind == "first":
-        return '<div class="vz vz-first"><s>0</s><i></i><b>1</b><em>광고 유입 유료 결제</em></div>'
+        return f'<div class="vz vz-first"><s>0</s><i></i><b>1</b><em>{e(v[1])}</em></div>'
     return ""
 
 
@@ -434,8 +439,9 @@ def render_about():
     P = ABOUT_PROFILE
     intro = "".join(f"<p>{e(t).replace(chr(10), '<br>')}</p>" for t in ABOUT_INTRO)
     results = "".join(
-        f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3><ul>'
-        + "".join(f'<li><b>{e(n)}</b>{viz_html(v)}<span>{e(t)}</span><small>{e(c)}</small></li>' for n, t, c, v in items)
+        f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3>'
+        + '<p class="ab-go">' + "".join(f'<a href="{exp_link(sl)}">{e(exp_label(sl))} →</a>' for sl in dict.fromkeys(x[4][0] for x in items)) + '</p><ul>'
+        + "".join(f'<li><b>{e(n)}</b>{viz_html(v)}<span>{e(t)}</span></li>' for n, t, c, v, _ in items)
         + "</ul></div>"
         for i, (kind, items) in enumerate(RESULTS, 1)
     )
@@ -509,6 +515,7 @@ def exp_block(slug, it, heading):
     body = re.sub(r'<h2((?: id="[^"]*")?)>((?:Campaign|Research|Content|Part) \d)', r'<h2 class="part"\1>\2', it["body"])
     if 'class="part"' in body:  # 여러 경험 뒤에 오는 정리 섹션도 구분
         body = body.replace("<h2>Learnings</h2>", '<h2 class="part">Learnings</h2>')
+        body = body.replace("<h2>Insight</h2>", '<h2 class="part">Insight</h2>')
     return f"""
   <section class="xi" id="{slug}">
     <header class="d-head">
