@@ -83,9 +83,9 @@ def exp_link(slug, root="", anchor=""):
 
 # 홈 'Work' 카드 3장: (회사 이름, 이미지, 카드 제목, 연결할 경험 slug, 페이지 안 위치) — 이미지는 assets/img/ 파일명만 바꾸면 교체됨
 HOME_WORK = [
-    ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션 매출, 직전 대비 2.7배 성장에 기여", "kpi-crm", "crm-promo"),
-    ("카카오벤처스", "home-kv", "‘스타트업이 가장 투자받고 싶은 CVC’ 1위 달성에 기여", "kv-branding", ""),
-    ("필라이즈", "home-pz", "퍼포먼스 광고로 첫 유료 전환 유저 확보", "pilyze-paid-ads", ""),
+    ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo"),
+    ("카카오벤처스", "home-kv", "CVC 브랜딩 캠페인, ‘투자받고 싶은 CVC’ 1위", "kv-branding", ""),
+    ("필라이즈", "home-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", ""),
 ]
 
 # 업무 카드에 쓸 대표 이미지 (없으면 글자 타일로 표시)
@@ -302,6 +302,10 @@ def page(title, body, root="", description=None, active="", home=False, footer=T
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{desc}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://minjungkim-betykim.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'>m<tspan fill='%23888' font-weight='300'>/</tspan></text></svg>">
 <script>document.documentElement.classList.add("js")</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -322,7 +326,7 @@ def page(title, body, root="", description=None, active="", home=False, footer=T
 
 FOOTER = f"""<footer class="foot" id="contact" data-theme="dark" data-snap>
   <p class="kicker">Contact</p>
-  <p class="big">함께 일하고 싶은 사람이<br><span>되겠습니다.</span></p>
+  <p class="big">다음 성장의 답도,<br><span>고객의 행동에서 함께 찾고 싶습니다.</span></p>
   <ul class="links">
     <li><a class="main" href="mailto:{SITE['email']}">메일 보내기 <small>{SITE['email']}</small></a></li>
   </ul>
