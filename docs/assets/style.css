@@ -504,3 +504,47 @@ html.safari.snap .foot { scroll-snap-align: end; }
   .ab-flow li::before, .vz-bars i, .vz-dots i, .vz-first i::after, .vz-first b { transform: none !important; opacity: 1 !important; transition: none !important; }
   .vz-rate .fg { stroke-dashoffset: calc(100 - var(--p)); transition: none; }
 }
+
+/* ---------- About 주요 성과: 한 줄에 하나씩 크게 (위 카드형 덮어씀) ---------- */
+.ab-res { display: block; padding: 40px 0 8px; border-top: 0; }
+.ab-res:first-child { padding-top: 8px; }
+.ab-res h3 { flex-direction: row; gap: 10px; margin: 0 0 4px; font-size: 15px; color: var(--muted); font-weight: 600; }
+.ab-res h3 i { color: var(--muted); }
+.ab-res ul { display: block; }
+.ab-res li {
+  display: grid; grid-template-columns: 300px 1fr 340px; grid-template-areas: "num txt viz" "num co viz";
+  align-items: center; column-gap: 48px; row-gap: 4px; padding: 30px 0; border: 0; border-top: 1px solid var(--line); border-radius: 0; background: none;
+}
+.ab-res li:first-child { border-top: 1px solid var(--line); }
+.ab-res li b { grid-area: num; font-size: 40px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; }
+.ab-res li .vz { grid-area: viz; }
+.ab-res li span { grid-area: txt; align-self: end; font-size: 16px; line-height: 1.65; color: var(--sub); }
+.ab-res li small { grid-area: co; align-self: start; margin: 0; padding: 0; font-size: 13px; color: var(--muted); }
+/* 다이어그램도 크게 */
+.ab-res .vz { height: 76px; font-size: 13px; }
+.ab-res .vz-bars { gap: 12px; }
+.ab-res .vz-bars p { grid-template-columns: 34px 1fr 52px; gap: 12px; }
+.ab-res .vz-bars i { height: 14px; border-radius: 7px; }
+.ab-res .vz-rate svg { width: 76px; height: 76px; }
+.ab-res .vz-rate circle { stroke-width: 4; }
+.ab-res .vz-rate s { font-size: 20px; }
+.ab-res .vz-dots div { gap: 7px; }
+.ab-res .vz-dots i { width: 12px; height: 12px; }
+.ab-res .vz-first i { width: 120px; }
+.ab-res .vz-first s { font-size: 18px; }
+.ab-res .vz-first b { width: 36px; height: 36px; font-size: 16px !important; }
+@media (max-width: 899px) {
+  .ab-res li { grid-template-columns: 1fr; grid-template-areas: "num" "viz" "txt" "co"; row-gap: 12px; }
+  .ab-res li b { font-size: 32px; }
+}
+
+/* ---------- About: 대제목(Core Skills · Key Results · Experience)을 가장 크게, 섹션 사이 넉넉히 ---------- */
+.about .ab-sec { padding: 112px 0 104px; }
+.about .ab-sec > h2 { margin: 0 0 40px; font-size: 44px; font-weight: 800; letter-spacing: -0.045em; line-height: 1.15; }
+.about .ab-lead { margin: -24px 0 40px; }
+.ab-res li b { font-size: 30px; }
+@media (max-width: 899px) {
+  .about .ab-sec { padding: 72px 0 64px; }
+  .about .ab-sec > h2 { font-size: 32px; margin-bottom: 28px; }
+  .ab-res li b { font-size: 26px; }
+}
