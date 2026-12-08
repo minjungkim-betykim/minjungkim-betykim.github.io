@@ -209,27 +209,28 @@ STRENGTHS = [
     ("콘텐츠 및 캠페인 기획·실행", "소비자 특성에 맞는 메시지와 광고 소재를 기획하고, 콘텐츠부터 캠페인 운영까지 연결하는 역량"),
     ("데이터 기반 성과 개선", "GA4 등 분석 도구를 활용해 광고와 CRM의 유입·클릭·전환 흐름을 측정하고 개선하는 역량"),
 ]
-# 주요 성과 — 마케팅 업무 영역별: (영문 영역, [(핵심 수치, 결과 설명, 회사)])
+# 주요 성과 — 마케팅 업무 영역별: (영문 영역, [(핵심 수치, 결과 설명, 회사, 다이어그램)])
+# 다이어그램: x=이전 대비 배수 막대, down=절감률 막대, rate=비율 원형, count=건수 점(1점=50건), first=0→1
 # 절대 매출액·광고비·CPA 금액은 쓰지 않고 상대적 성과만 표기
 RESULTS_LEAD = "소비자의 반응을 분석해 기회를 발견하고, 적합한 콘텐츠와 캠페인을 실행하며, 데이터로 성과를 개선합니다."
 RESULTS = [
     ("CRM & Campaign", [
-        ("매출 2.7배", "휴대폰보험 프로모션에서 이전 프로모션 대비 매출 성장에 기여", "카카오페이손해보험"),
-        ("CPA 약 30%↓", "시즌성 CRM 캠페인 개선으로 기존 캠페인 대비 절감", "카카오페이손해보험"),
-        ("CTR 17%+", "고객 세그먼트별 메시지 최적화로 CRM 메시지 클릭률 달성", "카카오페이손해보험"),
+        ("매출 2.7배", "휴대폰보험 프로모션에서 이전 프로모션 대비 매출 성장에 기여", "카카오페이손해보험", ("x", 2.7)),
+        ("CPA 약 30%↓", "시즌성 CRM 캠페인 개선으로 기존 캠페인 대비 절감", "카카오페이손해보험", ("down", 30)),
+        ("CTR 17%+", "고객 세그먼트별 메시지 최적화로 CRM 메시지 클릭률 달성", "카카오페이손해보험", ("rate", 17)),
     ]),
     ("Performance Marketing", [
-        ("첫 유료 결제", "광고 운영 초기부터 합류해, 기존에 없던 광고 유입 기반 유료 결제 성과를 처음 만듦", "Pillyze"),
-        ("CPA 약 30%↓", "광고 타깃 세분화와 소재 A/B 테스트로 기존 대비 절감", "Pillyze"),
-        ("앱 설치 500+", "K-pop 콘텐츠를 활용한 단일 광고 캠페인으로 확보", "Pillyze"),
+        ("첫 유료 결제", "광고 운영 초기부터 합류해, 기존에 없던 광고 유입 기반 유료 결제 성과를 처음 만듦", "Pillyze", ("first",)),
+        ("CPA 약 30%↓", "광고 타깃 세분화와 소재 A/B 테스트로 기존 대비 절감", "Pillyze", ("down", 30)),
+        ("앱 설치 500+", "K-pop 콘텐츠를 활용한 단일 광고 캠페인으로 확보", "Pillyze", ("count", 500)),
     ]),
     ("Content Marketing", [
-        ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "카카오벤처스"),
-        ("응답 250+", "스타트업 창업자 대상 콘텐츠와 설문 기획으로 확보", "카카오벤처스"),
+        ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "카카오벤처스", ("x", 3.6)),
+        ("응답 250+", "스타트업 창업자 대상 콘텐츠와 설문 기획으로 확보", "카카오벤처스", ("count", 250)),
     ]),
     ("Consumer Insight & Analytics", [
-        ("설문 300+", "소비자 설문조사로 핵심 타깃과 상품 메시지 인사이트를 발굴해 실제 CRM 타깃·메시지 전략에 반영", "카카오페이손해보험"),
-        ("VOC 1,000+", "온라인 VOC 분석으로 고객 불편 요인을 파악해 상품 페이지 개선", "카카오페이손해보험"),
+        ("설문 300+", "소비자 설문조사로 핵심 타깃과 상품 메시지 인사이트를 발굴해 실제 CRM 타깃·메시지 전략에 반영", "카카오페이손해보험", ("count", 300)),
+        ("VOC 1,000+", "온라인 VOC 분석으로 고객 불편 요인을 파악해 상품 페이지 개선", "카카오페이손해보험", ("count", 1000)),
     ]),
 ]
 # (기간, 회사 / 팀, 설명)
@@ -291,7 +292,7 @@ def page(title, body, root="", description=None, active="", home=False, footer=T
         f'<a href="{root}{href}"{" class=\"on\"" if key == active else ""}>{label}</a>'
         for key, label, href in NAV
     )
-    return f"""<!DOCTYPE html>
+    html = f"""<!DOCTYPE html>
 <html lang="ko">
 <head>
 <meta charset="utf-8">
@@ -307,7 +308,7 @@ def page(title, body, root="", description=None, active="", home=False, footer=T
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%230a0a0a'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='800'>m<tspan fill='%23888' font-weight='300'>/</tspan></text></svg>">
-<script>document.documentElement.classList.add("js")</script>
+<script>(function(d){{d.classList.add("js");if(/^((?!chrome|chromium|crios|fxios|edg|android).)*safari/i.test(navigator.userAgent))d.classList.add("safari")}})(document.documentElement)</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="{root}assets/style.css?v={VER}">
 </head>
@@ -322,6 +323,8 @@ def page(title, body, root="", description=None, active="", home=False, footer=T
 </body>
 </html>
 """
+    # 이미지 디코딩을 스크롤과 분리 (사파리 버벅임 완화)
+    return re.sub(r'<img (?![^>]*decoding=)', '<img decoding="async" ', html)
 
 
 FOOTER = f"""<footer class="foot" id="contact" data-theme="dark" data-snap>
@@ -407,15 +410,41 @@ def toc_html(current=None):
     return f'<aside class="toc"><nav aria-label="마케팅 활동 목차">{"".join(out)}</nav></aside>'
 
 
+def viz_html(v):
+    """About 주요 성과 카드의 작은 다이어그램 (화면에 들어오면 움직임)"""
+    kind = v[0]
+    if kind == "x":
+        n = v[1]
+        return (f'<div class="vz vz-bars"><p><em>이전</em><i style="--w:{100 / n:.1f}%"></i><s>1</s></p>'
+                f'<p class="on"><em>이후</em><i style="--w:100%"></i><s>{n:g}배</s></p></div>')
+    if kind == "down":
+        n = v[1]
+        return (f'<div class="vz vz-bars"><p><em>기존</em><i style="--w:100%"></i><s>100</s></p>'
+                f'<p class="on"><em>개선</em><i style="--w:{100 - n}%"></i><s>−{n}%</s></p></div>')
+    if kind == "rate":
+        n = v[1]
+        return (f'<div class="vz vz-rate"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" pathLength="100"/>'
+                f'<circle class="fg" cx="20" cy="20" r="16" pathLength="100" style="--p:{n}"/></svg><s>{n}%</s></div>')
+    if kind == "count":
+        n = v[1]
+        dots = "".join(f'<i style="--j:{j}"></i>' for j in range(n // 50))
+        return f'<div class="vz vz-dots"><div>{dots}</div><s>● 1개 = 50건</s></div>'
+    if kind == "first":
+        return '<div class="vz vz-first"><s>0</s><i></i><b>1</b><em>광고 유입 유료 결제</em></div>'
+    return ""
+
+
 def render_about():
     P = ABOUT_PROFILE
     intro = "".join(f"<p>{e(t).replace(chr(10), '<br>')}</p>" for t in ABOUT_INTRO)
-    strengths = "".join(f"<li><b>{e(t)}</b><span>{e(d)}</span></li>" for t, d in STRENGTHS)
     results = "".join(
         f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3><ul>'
-        + "".join(f"<li><b>{e(n)}</b><span>{e(t)}</span><small>{e(c)}</small></li>" for n, t, c in items)
+        + "".join(f'<li><b>{e(n)}</b>{viz_html(v)}<span>{e(t)}</span><small>{e(c)}</small></li>' for n, t, c, v in items)
         + "</ul></div>"
         for i, (kind, items) in enumerate(RESULTS, 1)
+    )
+    strengths = "".join(
+        f'<li style="--k:{i}"><i>{i + 1:02d}</i><b>{e(t)}</b><span>{e(d)}</span></li>' for i, (t, d) in enumerate(STRENGTHS)
     )
     exp = "".join(
         f'<li><time>{e(d)}</time><div><h3>{e(c)}<span> / {e(t)}</span></h3><p>{e(x)}</p></div></li>'
@@ -435,7 +464,7 @@ def render_about():
     </div>
   </section>
 
-  <section class="ab-sec"><h2>Core Skills</h2><ul class="ab-strengths">{strengths}</ul></section>
+  <section class="ab-sec"><h2>Core Skills</h2><ol class="ab-strengths ab-flow">{strengths}</ol></section>
   <section class="ab-sec"><h2>Key Results</h2><p class="ab-lead">{e(RESULTS_LEAD)}</p><div class="ab-results">{results}</div></section>
   <section class="ab-sec"><h2>Experience</h2><ul class="ab-exp">{exp}</ul></section>
 </main>

@@ -131,7 +131,10 @@
   const maxY = () => document.documentElement.scrollHeight - innerHeight;
   const ease = t => t < .5 ? 4 * t ** 3 : 1 - Math.pow(-2 * t + 2, 3) / 2;   // 부드럽게 출발 → 부드럽게 멈춤
 
-  if (desktop && isHome) {
+  const safari = document.documentElement.classList.contains("safari");
+  // 사파리: 휠을 가로채 직접 스크롤하면 관성 스크롤과 충돌해 버벅임 → 브라우저 기본 스냅으로 대신 처리
+  if (desktop && isHome && safari) document.documentElement.classList.add("snap");
+  if (desktop && isHome && !safari) {
     // 홈: 한 번 굴리면 다음 화면까지 미끄러지듯 이동하고 멈춤 (풀페이지)
     const panels = [...document.querySelectorAll("[data-snap]")];
     let busy = false, lastWheel = 0, settle = false, lastAbs = 0;
@@ -194,7 +197,7 @@
     const p = Math.min(1, Math.max(0, scrollY / innerHeight));
     if (p === lastP) return;                         // 첫 화면을 벗어나면 더 이상 건드리지 않음
     lastP = p;
-    heroH1.style.transform = `translateY(${-p * 80}px) scale(${1 - p * 0.06})`;
+    heroH1.style.transform = `translate3d(0, ${-p * 80}px, 0) scale(${1 - p * 0.06})`;
     heroH1.style.opacity = 1 - p * 0.9;
   }
 
