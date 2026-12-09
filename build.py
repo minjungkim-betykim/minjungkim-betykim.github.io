@@ -350,11 +350,20 @@ def all_work():
 def render_index():
     period = {c["name"]: c["period"] for c in COMPANIES}
     team = {c["name"]: c["team"].split(" · ")[0] for c in COMPANIES}
-    work_cards = "".join(
-        f'<a class="wk" href="{exp_link(link, anchor=anchor)}"><span class="media"><img src="assets/img/{img}.jpg" alt="" decoding="async"></span>'
-        f'<strong>{e(title)}</strong><span class="wk-meta"><b>{e(name)}</b> {e(team[name])}<time>{e(period[name])}</time></span></a>'
-        for name, img, title, link, anchor in HOME_WORK
-    )
+    def card(name, img, title, link, anchor, cover=None, head=None, tag=None):
+        href = exp_link(link, anchor=anchor)
+        src = img if img.startswith("http") else f"assets/img/{img}.jpg"
+        if cover:  # 이미지 + 통일 필터 + 키워드 커버 → 제목 → 한 줄 설명 → 태그
+            kicker, word, tone = cover
+            bg = f'<img src="{src}" alt="" decoding="async">' if img else ""
+            return (f'<a class="wk wk-c" href="{href}"><span class="media cover{" has-img" if img else ""} tone-{tone}">'
+                    f'{bg}<em>{e(kicker)}</em><span class="cv-word">{e(word)}</span></span>'
+                    f'<strong>{e(head)}</strong><p class="wk-desc">{e(title)}</p>'
+                    f'<span class="wk-tag">{e(tag)}<time>{e(period[name])}</time></span></a>')
+        src = img if img.startswith("http") else f"assets/img/{img}.jpg"
+        return (f'<a class="wk" href="{href}"><span class="media"><img src="{src}" alt="" decoding="async"></span>'
+                f'<strong>{e(title)}</strong><span class="wk-meta"><b>{e(name)}</b> {e(team[name])}<time>{e(period[name])}</time></span></a>')
+    work_cards = "".join(card(*w) for w in HOME_WORK)
     cursor = ('<div class="cur-x" aria-hidden="true"><div class="cur-y"><div class="cur">'
               '<svg viewBox="0 0 26 26"><path d="M4 2.6v18.6l5-4.6 3.2 7 3-1.4-3.1-6.8 6.8-.4z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
               '<b>Minjung</b></div></div></div>')
@@ -622,9 +631,13 @@ VERSIONS = {
         lead="제품 USP로 소재를 기획하고, 광고와 CRM으로 실행하며, 데이터로 효율을 개선합니다.",
         strengths=[2, 1, 0],
         home=[
-            ("필라이즈", "home-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", ""),
-            ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo"),
-            ("카카오페이손해보험", "kpi-its-meta", "잇섭 협업 소재, Meta 배너 14개 중 클릭률·체결률 2위", "kpi-influencer", ""),
+            # (회사, 이미지, 한 줄 설명, 링크, 앵커, 커버(키커, 키워드, 톤), 제목, 태그)
+            ("필라이즈", "perf-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", "",
+             ("Pillyze · North America", "Performance Ads", "violet"), "필라이즈 북미 광고", "Performance Mkt"),
+            ("카카오페이손해보험", "perf-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo",
+             ("KakaoPay Insurance", "CRM Promotion", "blue"), "휴대폰보험 프로모션", "CRM Mkt"),
+            ("카카오페이손해보험", "https://i.ytimg.com/vi/teUTpVh-vGE/maxresdefault.jpg", "잇섭 협업 소재, Meta 배너 14개 중 클릭률·체결률 2위", "kpi-influencer", "",
+             ("KakaoPay Insurance × 잇섭", "Creator Collab", "warm"), "IT 유튜버 잇섭 협업", "Influencer · Meta Ads"),
         ],
         results=lambda R: [R[1], R[0], ("Creative Testing", [
             _r("CPA 약 13%↓", "‘번거로움 해소’ USP를 담은 No scale 영상, Before & After 이미지 소재 대비", "pilyze-paid-ads", "", ("down", 13)),

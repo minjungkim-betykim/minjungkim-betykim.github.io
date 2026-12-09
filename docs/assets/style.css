@@ -604,3 +604,22 @@ html.safari.snap .foot { scroll-snap-align: end; }
 .prose figcaption.cap2 b { display: block; color: var(--ink); }
 .prose figcaption.cap2 span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .prose .gallery > .video { width: 100%; max-width: none; margin: 0; }
+
+/* 글자 커버 카드 (퍼포먼스 버전) */
+.wk .media.cover { position: relative; display: flex; align-items: center; justify-content: center; border: 0; }
+.wk .cover em { position: absolute; top: 22px; left: 24px; font-style: normal; font-size: 13px; font-weight: 600; letter-spacing: .02em; color: rgba(10,10,10,.5); }
+.wk .cv-word { font-size: clamp(26px, 2.6vw, 40px); font-weight: 700; letter-spacing: -0.04em; color: #0a0a0a; transition: transform 1.1s var(--ease); }
+.wk:hover .cv-word { transform: scale(1.05); }
+.wk .tone-violet { background: linear-gradient(135deg, #eeebf7, #e0daf2); }
+.wk .tone-blue { background: linear-gradient(135deg, #ecf0f5, #dde5ee); }
+.wk .tone-warm { background: linear-gradient(135deg, #f4efe9, #e9e1d6); }
+.wk-c strong { margin-bottom: 8px; }
+.wk-desc { margin: 0 0 12px; font-size: var(--fs-body, 16px); color: var(--muted); line-height: 1.5; letter-spacing: -0.02em; }
+.wk-tag { display: flex; gap: 12px; font-size: var(--fs-caption); font-weight: 600; color: var(--ink); }
+.wk-tag time { font-weight: 400; color: var(--muted); }
+.wk .cover.has-img img { position: absolute; inset: 0; filter: grayscale(1) blur(4px); transform: scale(1.08); }
+.wk:hover .cover.has-img img { transform: scale(1.13); }
+.wk .cover.has-img::after { content: ""; position: absolute; inset: 0; background: rgba(10,10,10,.62); transition: background .6s var(--ease); }
+.wk:hover .cover.has-img::after { background: rgba(10,10,10,.5); }
+.wk .cover.has-img em, .wk .cover.has-img .cv-word { position: relative; z-index: 1; color: #fff; }
+.wk .cover.has-img em { position: absolute; color: rgba(255,255,255,.75); }
