@@ -612,6 +612,26 @@ VERSIONS = {
             _r("약 41%", "초중학생보험 캠페인 기간 체결 중 CRM 기여, 전체 14개 B2C 채널 중 체결 수 1위", "kpi-crm", "crm-school", ("rate", 41)),
         ])],
     ),
+    "performance": dict(
+        title="김민정 | 퍼포먼스 마케터 포트폴리오",
+        order=["growth", "insight", "contents", "influencer", "service", "brand", "strategy"],
+        toc=[("growth", "Performance Marketing", ["ad-creative", "crm"]),
+             ("contents", "Data-driven Content", ["viral", "influencer-kr", "brand-content"]),
+             ("insight", "Consumer Insight", ["research", "voc"])],
+        intro0="제품의 USP에서 광고 소재의 가설을 세우고, 데이터로 검증해 전환 효율을 높입니다. Meta·Google Ads 퍼포먼스 광고와 CRM 캠페인을 운영하며 이미지·영상(AI 생성 영상 포함) 소재를 기획·제작하고, 소재별 성과를 근거로 유지·중단·확장을 판단해 왔습니다.",
+        lead="제품 USP로 소재를 기획하고, 광고와 CRM으로 실행하며, 데이터로 효율을 개선합니다.",
+        strengths=[2, 1, 0],
+        home=[
+            ("필라이즈", "home-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", ""),
+            ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo"),
+            ("카카오페이손해보험", "kpi-its-meta", "잇섭 협업 소재, Meta 배너 14개 중 클릭률·체결률 2위", "kpi-influencer", ""),
+        ],
+        results=lambda R: [R[1], R[0], ("Creative Testing", [
+            _r("CPA 약 13%↓", "‘번거로움 해소’ USP를 담은 No scale 영상, Before & After 이미지 소재 대비", "pilyze-paid-ads", "", ("down", 13)),
+            _r("8.22%", "폴드·플립8 소구점 테스트 최고 체결률, ‘수리비 90%’ 소재", "kpi-crm", "", ("rate", 8.22)),
+            _r("2위", "잇섭 협업 콘텐츠로 만든 Meta 배너, 14개 소재 중 클릭률·체결률", "kpi-influencer"),
+        ])],
+    ),
     "content": dict(
         title="김민정 | 콘텐츠 마케터 포트폴리오",
         order=["contents", "brand", "influencer", "insight", "growth", "strategy", "service"],
