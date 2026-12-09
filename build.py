@@ -160,8 +160,8 @@ META = {
          "리서치 결과를 마케팅 전략으로 연결"],
         []),
     "kpi-voc": (
-        ["네이버 카페·스레드·네이버 블로그 등 타깃 채널의 휴대폰·자녀·해외여행 보험 VOC 매일 모니터링과 공유",
-         "AI로 VOC를 분류·시각화해 보고 자료 작성",
+        ["네이버 카페·스레드·네이버 블로그 등 타깃 채널의 휴대폰·자녀·해외여행 보험 VOC 매일 모니터링",
+         "모니터링 의견 시트 기록·분류와 팀 내 정리·공유",
          "반복되는 의견을 근거로 유관부서에 개선 제안"],
         []),
     "kpi-influencer": (
@@ -599,7 +599,10 @@ VERSIONS = {
     "growth": dict(
         title="김민정 | 그로스·퍼포먼스 마케터 포트폴리오",
         order=["growth", "insight", "contents", "influencer", "service", "brand", "strategy"],
-        hide={"writing", "youtube", "imc-peacock", "imc-apr", "service-banksalad", "tm"},
+        # 목차 묶음을 새로 짬: (분야 id, 보여줄 이름, [세부 항목 id]) — 나머지 항목은 목차에서 숨김
+        toc=[("growth", "Growth Marketing", ["ad-creative", "crm"]),
+             ("contents", "Data-driven Content", ["viral", "influencer-kr", "brand-content"]),
+             ("insight", "Consumer Insight", ["research", "voc"])],
         intro0="데이터로 고객의 행동을 읽고, 전환으로 이어지는 캠페인을 설계합니다. 퍼포먼스 광고와 CRM 캠페인을 운영하며 퍼널 단계별 이탈 지점을 찾고, A/B 테스트로 메시지와 타깃을 개선해 왔습니다.",
         lead="고객 데이터에서 기회를 찾고, 광고와 CRM으로 실행하며, 전환 지표로 성과를 개선합니다.",
         strengths=[2, 0, 1],
@@ -676,6 +679,13 @@ def build_version(key, v):
         g["OUT"] = keep["OUT"] / key
         g["TOC"] = sorted(keep["TOC"], key=lambda c: v["order"].index(c[0]))
         g["HIDE"] = set(v.get("hide", ()))
+        if "toc" in v:  # 목차를 직접 묶은 버전: 나머지 세부 항목은 숨김 분야로 뒤에 붙여 페이지만 만들어 둠
+            sub = {sid: (sid, label, slugs) for _, _, ss in keep["TOC"] for sid, label, slugs in ss}
+            used = [sid for _, _, ids in v["toc"] for sid in ids]
+            rest = [sid for sid in sub if sid not in used]
+            g["TOC"] = [(cid, name, [sub[i] for i in ids]) for cid, name, ids in v["toc"]] + [
+                (cid + "-etc", name, [x for x in ss if x[0] in rest]) for cid, name, ss in keep["TOC"] if any(x[0] in rest for x in ss)]
+            g["HIDE"] = set(rest)
         g["NAV"] = [("about", "About me", "about.html"), ("work", "Experience", f"experience/{g['TOC'][0][2][0][0]}.html")]
         g["HOME_WORK"] = v.get("home", keep["HOME_WORK"])
         g["RESULTS"] = v["results"](keep["RESULTS"]) if "results" in v else keep["RESULTS"]
