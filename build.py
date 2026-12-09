@@ -449,12 +449,13 @@ def viz_html(v):
 
 
 def render_about():
+    pad = '<div class="vz" aria-hidden="true"></div>'  # 그래픽 없는 카드도 옆 카드와 글자 높이 맞춤
     P = ABOUT_PROFILE
     intro = "".join(f"<p>{e(t).replace(chr(10), '<br>')}</p>" for t in ABOUT_INTRO)
     results = "".join(
         f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3>'
         + '<p class="ab-go">' + "".join(f'<a href="{exp_link(sl)}">{e(exp_label(sl))} →</a>' for sl in dict.fromkeys(x[4][0] for x in items)) + '</p><ul>'
-        + "".join(f'<li><b>{e(n)}</b>{viz_html(v)}<span>{e(t)}</span></li>' for n, t, c, v, _ in items)
+        + "".join(f'<li><b>{e(n)}</b>{viz_html(v) or (pad if any(viz_html(x[3]) for x in items) else "")}<span>{e(t)}</span></li>' for n, t, c, v, _ in items)
         + "</ul></div>"
         for i, (kind, items) in enumerate(RESULTS, 1)
     )
