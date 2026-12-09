@@ -59,7 +59,7 @@ COMPANIES = [
         "period": "2024.07 – 2025.01",
         "intro": "포트폴리오사와 자사를 위한 브랜딩 콘텐츠를 기획·제작하고, SNS를 운영하며 데이터를 기반으로 콘텐츠를 디벨롭했습니다.",
         "work": [
-            ("kv-branding", "💟", "브랜딩 콘텐츠 제작", "SNS·브런치·유튜브 채널의 브랜딩 콘텐츠 기획과 제작"),
+            ("kv-branding", "💟", "브랜딩 콘텐츠", "SNS·브런치·유튜브 채널의 브랜딩 콘텐츠 기획과 제작"),
             ("kv-writing", "🔏", "신규 브런치 시리즈 ‘VC와 친해지기’", "예비 창업가 대상 브런치 시리즈 기획과 인터뷰·초안 작성"),
         ],
     },
@@ -110,11 +110,11 @@ TOC = [
         ("influencer-kr", "IT 유튜버 잇섭 협업", ["kpi-influencer"]),
     ]),
     ("contents", "Content Marketing", [
-        ("viral", "커뮤니티 바이럴 콘텐츠", ["kpi-viral"]),
+        ("viral", "커뮤니티 바이럴", ["kpi-viral"]),
         ("youtube", "신규 유튜브 채널 전략", ["parable"]),
     ]),
     ("brand", "Branding", [
-        ("brand-content", "브랜딩 콘텐츠 제작", ["kv-branding"]),
+        ("brand-content", "브랜딩 콘텐츠", ["kv-branding"]),
         ("writing", "글쓰기 및 에디팅", ["kv-writing"]),
     ]),
     ("strategy", "Marketing Strategy", [
