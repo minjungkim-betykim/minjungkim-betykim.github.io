@@ -584,3 +584,22 @@ html.safari.snap .foot { scroll-snap-align: end; }
 .prose table.rank th:first-child, .prose table.rank td:first-child { width: 56px; padding-right: 0; }
 .prose table.rank .rk { display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 1px solid #d4d4d8; font-size: 13px; font-weight: 700; color: var(--muted); }
 .prose table.rank tr:nth-child(2) .rk { background: var(--ink); border-color: var(--ink); color: #fff; }
+/* 발표 자료 아래 안내 문구 */
+.deck-note { max-width: 760px; margin: 12px auto 0; font-size: 13px; color: var(--muted); }
+/* 리서치별 결과 박스 */
+.prose .rbox { margin: 28px 0 0; padding: 20px 24px; border-radius: 12px; background: #f4f4f5; }
+.prose .rbox p.rbox-h { margin: 0 0 10px; font-size: 13px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); }
+.prose .rbox ul { margin: 0; padding: 0; list-style: none; }
+.prose .rbox li { position: relative; margin: 0; padding-left: 22px; font-size: 15px; line-height: 1.6; }
+.prose .rbox li + li { margin-top: 6px; }
+.prose .rbox li::before { content: "✓"; position: absolute; left: 0; top: 0; font-weight: 700; color: var(--ink); }
+.prose .src { margin-top: 8px; font-size: 13px; color: var(--muted); }
+/* 실제 발행 글 스크롤 미리보기 */
+.prose .read-frame { height: 560px; overflow-y: auto; margin: 20px 0 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overscroll-behavior: contain; }
+.prose .read-frame img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.prose figure.phone-shot { max-width: 300px; margin-left: auto; margin-right: auto; }
+.prose figure.phone-shot img { border-radius: 16px; }
+.prose .gallery figure .video { margin: 0; }
+/* 이미지 캡션: 제목 한 줄 + 회색 설명 */
+.prose figcaption.cap2 b { display: block; color: var(--ink); }
+.prose figcaption.cap2 span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted); }

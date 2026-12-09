@@ -68,7 +68,7 @@ COMPANIES = [
 # ---------------------------------------------------------------- 프로젝트 (노션 '참여 프로젝트' DB + 각 상세 페이지)
 # slug, 기간, 이름, 구분, 수상, 팀원수, 기여도, 역할, 한 줄 소개
 PROJECTS = [
-    ("lina", "2025.12 – 2026.01", "라이나생명 2025 청년일경험 프로그램", "대외활동", "DIGITAL INNOVATOR", 3, 40, "3인 팀 프로젝트 리더로 기획 전반과 제안서 제작 · 세 전략 중 ‘라이나라이브’ 전담", "상담 공백을 메워 체결률을 높이는 클릭투콜 전략"),
+    ("lina", "2025.12 – 2026.01", "라이나생명 2025 청년일경험 프로그램", "대외활동", "DIGITAL INNOVATOR", 3, 40, "프로젝트 리더 · 기획 전반과 제안서 제작, ‘라이나라이브’ 전담, 최종 발표", "상담 공백을 메워 체결률을 높이는 클릭투콜 전략"),
     ("apr", "2023.08", "APR 뷰티 마케팅 공모전", "공모전", "입상", 4, 30, "기획안 디자인 총괄, 인사이트 도출과 전략 기획 참여", "메디큐브의 Z세대 인지도 확장 전략"),
     ("banksalad", "2023.08", "뱅크샐러드 서비스기획 산학협력", "산학협력", "최우수상", 5, 30, "전략 기획 아이데이션 참여, 기획안 디자인 총괄, 최종 발표", "할인쿠폰에 게이미피케이션을 더한 ‘샐러드 키우기’"),
     ("peacock", "2023.02", "피코크 신제품 마케팅기획 산학협력", "산학협력", "우수상", 3, 30, "상황 분석과 IMC 전략 아이데이션 참여, 최종 발표", "냉동 생지를 꾸며 먹는 디저트로, ‘크꾸’ 캠페인"),
@@ -107,19 +107,19 @@ TOC = [
         ("voc", "VOC 모니터링·분석", ["kpi-voc"]),
     ]),
     ("influencer", "Influencer Marketing", [
-        ("influencer-kr", "인플루언서 협업 콘텐츠 확장", ["kpi-influencer"]),
+        ("influencer-kr", "IT 유튜버 잇섭 협업", ["kpi-influencer"]),
     ]),
     ("contents", "Content Marketing", [
         ("viral", "커뮤니티 바이럴 콘텐츠", ["kpi-viral"]),
-        ("youtube", "유튜브 채널 콘텐츠 제안", ["parable"]),
+        ("youtube", "신규 유튜브 채널 전략", ["parable"]),
     ]),
     ("brand", "Branding", [
         ("brand-content", "브랜딩 콘텐츠 제작", ["kv-branding"]),
         ("writing", "글쓰기 및 에디팅", ["kv-writing"]),
     ]),
     ("strategy", "Marketing Strategy", [
-        ("imc-peacock", "신제품 IMC 캠페인 기획", ["peacock"]),
-        ("imc-apr", "Z세대 브랜드 인지도 전략", ["apr"]),
+        ("imc-peacock", "신제품 IMC 캠페인", ["peacock"]),
+        ("imc-apr", "브랜드 인지도 향상 캠페인", ["apr"]),
     ]),
     ("service", "Service Planning", [
         ("service-banksalad", "대출비교서비스 게이미피케이션 기획", ["banksalad"]),
@@ -133,6 +133,9 @@ OLD_SUBS = {"influencer-us": "influencer-kr", "meta-ads": "ad-creative",
     "imc": "imc-peacock", "imc-frank": "imc-peacock", "imc-dca": "imc-peacock", "service-proposal": "service-banksalad",
     "imc-maglab": "imc-peacock", "service-hanwha": "service-banksalad",
 }
+
+# 직무별 버전에서 목차에 숨길 세부 항목 (페이지는 만들어 두어 링크는 살아 있음)
+HIDE = set()
 
 # 경험마다 상단에 보여줄 역할과 핵심 성과: slug → ([역할], [(핵심 수치, 설명, 보조 설명)])
 # 절대 매출액·광고비·CPA 금액은 쓰지 않고 상대적 성과만 표기
@@ -154,38 +157,36 @@ META = {
     "kpi-research": (
         ["시장·소비자·자사 고객·경쟁사 리서치",
          "초중학생보험 고객 서베이 문항·응답 구조 설계와 분석",
-         "리서치 결과를 숏폼 기획, 제휴 검토, 배너 문구, CRM 타깃으로 연결"],
-        [("442명", "초중학생보험 고객 서베이", "문항 직접 설계"),
-         ("54.5%", "선호 1위 문구를 실제 배너·상품 진입 페이지에 적용", "")]),
+         "리서치 결과를 마케팅 전략으로 연결"],
+        []),
     "kpi-voc": (
-        ["휴대폰·자녀·해외여행 보험 VOC 매일 모니터링과 공유",
+        ["네이버 카페·스레드·네이버 블로그 등 타깃 채널의 휴대폰·자녀·해외여행 보험 VOC 매일 모니터링과 공유",
          "AI로 VOC를 분류·시각화해 보고 자료 작성",
          "반복되는 의견을 근거로 유관부서에 개선 제안"],
-        [("1,300건+", "6개월간 확인한 고객 VOC", ""),
-         ("2건", "실제 서비스·프로모션 개선으로 이어진 제안", "")]),
+        []),
     "kpi-influencer": (
         ["협업 미팅 참여, 콘텐츠 기획안 검토와 휴대폰보험 핵심 메시지 의견 제시",
          "협업 콘텐츠를 활용한 Meta 광고 소재 기획·제작",
          "협업 콘텐츠 기반 CRM 메시지 기획·제작·발송"],
-        [("209만", "협업 유튜브 콘텐츠 조회수", "캠페인 성과"),
+        [("208만", "협업 유튜브 콘텐츠 조회수", "2026.08.22 기준"),
          ("17.83%", "협업 콘텐츠 활용 CRM 클릭률", ""),
-         ("Top 2", "Meta 배너 소재 중 클릭률·체결 순위", "")]),
+         ("2위", "Meta 배너 소재 클릭률·체결률", "14개 소재 중")]),
     "kpi-viral": (
-        ["지역별 커뮤니티 특성에 맞춘 정보성 바이럴 시나리오 기획",
+        ["맘카페 지역별 커뮤니티 특성에 맞춘 정보성 바이럴 시나리오 기획",
          "리서치 기반 원고 방향 설정, 대행사 소통과 집행 관리",
          "콘텐츠 반응 분석, 체결·검색량 데이터와 연결한 기여 검증"],
-        [("약 32%↑", "최고 반응 콘텐츠 확산일의 일 체결", "캠페인 기간 일평균 대비"),
+        [("약 32%↑", "해외장기체류보험 일 체결 (최고 반응 콘텐츠 확산일)", "캠페인 기간 일평균 대비"),
          ("약 4배", "해외장기체류보험 관련 검색량", "5월 대비 8월"),
          ("11.2만", "해외장기체류보험 바이럴 누적 조회", "")]),
     "kv-branding": (
-        ["주간 스타트업 뉴스 기사 선정, 카드뉴스·브런치 제작 (기여도 100%)",
-         "비즈니스 팁 숏폼 제작, KV Podcast 11·12화 촬영·편집·썸네일 (기여도 100%)",
-         "패밀리 인터뷰 기획안 제작과 촬영 보조 (기여도 30%)"],
-        [("1위", "스타트업이 가장 투자받고 싶은 CVC", "재직 당해연도 · 브랜딩 콘텐츠 운영으로 기여"),
-         ("2~3배", "인지도 높은 기업 썸네일 게시물의 평균 좋아요", ""),
+        ["주간 스타트업 뉴스 기사 선정, 카드뉴스·브런치 제작",
+         "비즈니스 팁 숏폼 제작, KV Podcast 11·12화 촬영·편집·썸네일",
+         "패밀리 인터뷰 기획안 제작과 촬영 보조"],
+        [("1위", "창업자가 가장 선호하는 CVC", "스타트업 트렌드 리포트 2024 (스타트업얼라이언스·오픈서베이)"),
+         ("최대 3배", "썸네일 개선 콘텐츠의 좋아요 수", "평균 콘텐츠 대비"),
          ("시리즈 최고", "담당 팟캐스트 회차 조회수", "약 3천 회 이상")]),
     "kv-writing": (
-        ["‘VC와 친해지기’ 시리즈 기획, 자료 수집, 구성원 인터뷰, 초안 작성 (기여도 30%)"],
+        ["‘VC와 친해지기’ 시리즈 기획, 자료 수집, 구성원 인터뷰, 초안 작성"],
         []),
 }
 # slug → (분야 id, 영문 이름) — 상세 페이지 상단 링크에 씀
@@ -394,6 +395,9 @@ def toc_html(current=None):
     """왼쪽 목차: 영문 분야(굵게) + 한글 세부 항목(얇게). 누르면 그 항목 페이지로 바로 이동 (experience/ 안에서 씀)"""
     out = []
     for cid, name, subs in TOC:
+        subs = [x for x in subs if x[0] not in HIDE]
+        if not subs:
+            continue
         items = "".join(
             f'<li><a href="{sid}.html"{" class=\"on\"" if sid == current else ""}>{e(label)}</a></li>'
             for sid, label, _ in subs
@@ -486,8 +490,12 @@ def experience_items():
     for slug, period, name, kind, award, team, contrib, role, lead in PROJECTS:
         body = (ROOT / "content" / "projects" / f"{slug}.html").read_text(encoding="utf-8")
         out[slug] = dict(title=name, lead=lead, info=[name, kind, period], cover=f"../assets/img/pj-{slug}.jpg",
-                         roles=[role], results=[(award, f"{kind} 수상", f"팀 {team}명 · 기여도 {contrib}%")], body=body)
+                         roles=[], results=[(award, f"{kind} 수상", f"팀 {team}명 · 기여도 {contrib}% · {role}")], body=body)
     return out
+
+
+# 발표 자료 바로 아래 회색 작은 안내 문구
+DECK_NOTE = {"parable": "발표 자료를 넘기며 시리즈별 회차 구성과 업로드 편성표를 포함한 전체 기획안을 볼 수 있습니다."}
 
 
 def exp_block(slug, it, heading):
@@ -507,6 +515,8 @@ def exp_block(slug, it, heading):
         <button class="deck-btn next" type="button" aria-label="다음 장">›</button></div>
       <figcaption><span class="deck-no">1</span> / {n}</figcaption>
     </figure>"""
+        if slug in DECK_NOTE:
+            cover += f'\n    <p class="deck-note">* {e(DECK_NOTE[slug])}</p>'
     res = "".join(f'<div><b>{e(n)}</b><span>{e(t)}</span>{f"<small>{e(x)}</small>" if x else ""}</div>'
                   for n, t, x in it["results"])
     res = f'<div class="res-box">{res}</div>' if res else ""
@@ -534,8 +544,10 @@ def exp_block(slug, it, heading):
 def render_experience():
     """왼쪽 목차의 세부 항목마다 페이지 하나: experience/<세부 항목>.html"""
     items = experience_items()
-    subs = [(cid, cname, sid, label, slugs) for cid, cname, ss in TOC for sid, label, slugs in ss]
-    for i, (cid, cname, sid, label, slugs) in enumerate(subs):
+    every = [(cid, cname, sid, label, slugs) for cid, cname, ss in TOC for sid, label, slugs in ss]
+    subs = [x for x in every if x[2] not in HIDE]  # 목차·이전/다음 이동에 보이는 항목
+    for cid, cname, sid, label, slugs in every:
+        i = subs.index((cid, cname, sid, label, slugs)) if sid not in HIDE else None
         if len(slugs) == 1:
             it = items[slugs[0]]
             # 상단 제목 = 왼쪽 목차의 세부 항목 이름 (명칭 통일)
@@ -552,8 +564,8 @@ def render_experience():
                 exp_block(sl, items[sl], f'<p class="x-no">{k:02d} / {len(slugs):02d}</p>\n      <h2>{e(items[sl]["title"])}</h2>')
                 for k, sl in enumerate(slugs, 1))
             title = label
-        prev_ = subs[i - 1] if i > 0 else None
-        next_ = subs[i + 1] if i + 1 < len(subs) else None
+        prev_ = subs[i - 1] if i is not None and i > 0 else None
+        next_ = subs[i + 1] if i is not None and i + 1 < len(subs) else None
         pager = '<nav class="pager">'
         pager += f'<a href="{prev_[2]}.html"><small>← {e(prev_[1])}</small>{e(prev_[3])}</a>' if prev_ else "<span></span>"
         pager += f'<a class="r" href="{next_[2]}.html"><small>{e(next_[1])} →</small>{e(next_[3])}</a>' if next_ else "<span></span>"
@@ -577,6 +589,112 @@ def redirect(to, title="Experience"):
             f'<link rel="canonical" href="{to}"><title>{e(title)} | 김민정</title></head><body><a href="{to}">이동</a></body></html>\n')
 
 
+# ---------------------------------------------------------------- 직무별 버전
+# 기본 버전(docs/)은 위 데이터 그대로. 아래 버전은 docs/<키>/ 에 따로 만들어짐 (상세 본문은 모두 공유)
+# order: 목차 분야 순서 · hide: 목차에서 숨길 세부 항목 · 나머지는 지정한 것만 기본값을 덮어씀
+def _r(num, desc, slug, anchor="", viz=("none",)):
+    return (num, desc, "", viz, (slug, anchor))
+
+VERSIONS = {
+    "growth": dict(
+        title="김민정 | 그로스·퍼포먼스 마케터 포트폴리오",
+        order=["growth", "insight", "contents", "influencer", "service", "brand", "strategy"],
+        hide={"writing", "youtube", "imc-peacock", "imc-apr"},
+        intro0="데이터로 고객의 행동을 읽고, 전환으로 이어지는 캠페인을 설계합니다. 퍼포먼스 광고와 CRM 캠페인을 운영하며 퍼널 단계별 이탈 지점을 찾고, A/B 테스트로 메시지와 타깃을 개선해 왔습니다.",
+        lead="고객 데이터에서 기회를 찾고, 광고와 CRM으로 실행하며, 전환 지표로 성과를 개선합니다.",
+        strengths=[2, 0, 1],
+        results=lambda R: R[:2] + [("Consumer Insight", [
+            _r("442명", "초중학생보험 고객 서베이를 설계해, 선호 1위 문구를 배너·상품 진입 페이지 메인 멘트로 활용", "kpi-research", "survey"),
+            _r("2건", "반복되는 VOC를 근거로 한 제안이 실제 서비스·프로모션 개선으로 이어짐", "kpi-voc"),
+            _r("약 41%", "초중학생보험 캠페인 기간 체결 중 CRM 기여, 전체 14개 B2C 채널 중 체결 수 1위", "kpi-crm", "crm-school", ("rate", 41)),
+        ])],
+    ),
+    "content": dict(
+        title="김민정 | 콘텐츠 마케터 포트폴리오",
+        order=["contents", "brand", "influencer", "insight", "growth", "strategy", "service"],
+        hide={"service-banksalad", "tm"},
+        intro0="고객이 반응하는 이야기를 찾아 콘텐츠로 만들고, 데이터로 다듬습니다. 브랜딩 콘텐츠, 인플루언서 협업, 커뮤니티 바이럴을 기획·운영하며 채널마다 반응하는 요소를 찾아 포맷과 메시지를 개선해 왔습니다.",
+        lead="고객의 반응에서 이야기를 찾고, 채널에 맞는 콘텐츠로 실행하며, 데이터로 성과를 개선합니다.",
+        strengths=[1, 0, 2],
+        home=[
+            ("카카오벤처스", "home-kv", "CVC 브랜딩 캠페인, ‘투자받고 싶은 CVC’ 1위", "kv-branding", ""),
+            ("카카오페이손해보험", "kpi-its-meta", "IT 유튜버 잇섭 협업, 208만 조회 콘텐츠를 광고·CRM으로 확장", "kpi-influencer", ""),
+            ("카카오페이손해보험", "home-kpi", "해외장기체류보험 바이럴, 확산일 일 체결 약 32%↑", "kpi-viral", ""),
+        ],
+        results=lambda R: [
+            ("Content Marketing", [
+                ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "", ("x", 3.6), ("kv-branding", "")),
+                ("좋아요 최대 3배", "썸네일 소재 기준을 개선한 인스타그램 콘텐츠, 평균 콘텐츠 대비", "", ("x", 3), ("kv-branding", "")),
+                R[2][1][1],
+            ]),
+            ("Influencer & Viral", [
+                _r("208만", "IT 유튜버 잇섭 협업 콘텐츠 조회수, 광고·CRM 소재로 2차 활용", "kpi-influencer"),
+                _r("17.83%", "협업 콘텐츠를 활용한 CRM 메시지 클릭률", "kpi-influencer", "", ("rate", 17.83)),
+                _r("약 32%↑", "최고 반응 바이럴 콘텐츠 확산일, 해외장기체류보험 일 체결 (캠페인 기간 일평균 대비)", "kpi-viral"),
+            ]),
+            R[0],
+        ],
+    ),
+    "pr": dict(
+        title="김민정 | PR·브랜드 커뮤니케이션 포트폴리오",
+        order=["brand", "contents", "influencer", "strategy", "insight", "growth", "service"],
+        hide={"service-banksalad", "tm", "ad-creative"},
+        intro0="브랜드가 하고 싶은 말을 고객이 듣고 싶은 이야기로 바꾸는 일을 합니다. VC 브랜딩 콘텐츠와 브런치 시리즈를 기획·발행하고, 인플루언서 협업과 커뮤니티 바이럴로 브랜드 메시지를 확산해 왔습니다.",
+        lead="브랜드 메시지를 고객의 언어로 바꾸고, 채널에 맞게 확산하며, 반응으로 검증합니다.",
+        strengths=[1, 0, 2],
+        home=[
+            ("카카오벤처스", "home-kv", "CVC 브랜딩 캠페인, ‘투자받고 싶은 CVC’ 1위", "kv-branding", ""),
+            ("카카오벤처스", "kv-nc-plan", "예비 창업가 대상 브런치 시리즈 ‘VC와 친해지기’ 런칭", "kv-writing", ""),
+            ("카카오페이손해보험", "kpi-its-meta", "IT 유튜버 잇섭 협업, 208만 조회 콘텐츠를 광고·CRM으로 확장", "kpi-influencer", ""),
+        ],
+        results=lambda R: [
+            ("Branding & PR", [
+                _r("CVC 1위", "창업자가 가장 선호하는 CVC (스타트업 트렌드 리포트 2024), 브랜딩 콘텐츠 운영으로 기여", "kv-branding"),
+                ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "", ("x", 3.6), ("kv-branding", "")),
+                R[2][1][1],
+            ]),
+            ("Influencer & Community", [
+                _r("208만", "IT 유튜버 잇섭 협업 콘텐츠 조회수, 광고·CRM 소재로 2차 활용", "kpi-influencer"),
+                _r("11.2만", "해외장기체류보험 커뮤니티 바이럴 누적 조회 (212건 발행)", "kpi-viral"),
+                _r("13만+", "휴대폰·자녀보험 카페 바이럴 누적 조회 (360건 운영)", "kpi-viral"),
+            ]),
+            ("Campaign Planning", [
+                _r("대상", "연합학술제 · 스포티파이 신규 유튜브 채널 전략", "parable"),
+                _r("우수상", "피코크 신제품 IMC 캠페인 (산학협력)", "peacock"),
+                _r("입상", "APR 브랜드 인지도 향상 캠페인 (공모전)", "apr"),
+            ]),
+        ],
+    ),
+}
+
+
+def build_version(key, v):
+    """기본 데이터를 잠시 바꿔 docs/<key>/ 에 한 벌 더 만들고, 원래대로 돌려놓음"""
+    g = globals()
+    keep = {k: g[k] for k in ("OUT", "TOC", "HIDE", "NAV", "HOME_WORK", "RESULTS", "RESULTS_LEAD", "STRENGTHS", "ABOUT_INTRO", "SITE")}
+    try:
+        g["OUT"] = keep["OUT"] / key
+        g["TOC"] = sorted(keep["TOC"], key=lambda c: v["order"].index(c[0]))
+        g["HIDE"] = set(v.get("hide", ()))
+        g["NAV"] = [("about", "About me", "about.html"), ("work", "Experience", f"experience/{g['TOC'][0][2][0][0]}.html")]
+        g["HOME_WORK"] = v.get("home", keep["HOME_WORK"])
+        g["RESULTS"] = v["results"](keep["RESULTS"]) if "results" in v else keep["RESULTS"]
+        g["RESULTS_LEAD"] = v.get("lead", keep["RESULTS_LEAD"])
+        g["STRENGTHS"] = [keep["STRENGTHS"][i] for i in v["strengths"]] if "strengths" in v else keep["STRENGTHS"]
+        g["ABOUT_INTRO"] = [v.get("intro0", keep["ABOUT_INTRO"][0])] + keep["ABOUT_INTRO"][1:]
+        g["SITE"] = dict(keep["SITE"], title=v.get("title", keep["SITE"]["title"]))
+        (g["OUT"] / "experience").mkdir(parents=True)
+        (g["OUT"] / "index.html").write_text(render_index(), encoding="utf-8")
+        (g["OUT"] / "about.html").write_text(render_about(), encoding="utf-8")
+        render_experience()
+        # 한 폴더 깊이 들어갔으니 assets 경로를 한 단계 위로
+        for f in g["OUT"].rglob("*.html"):
+            t = re.sub(r'((?:src|href)=")((?:\.\./)*)assets/', r'\1../\2assets/', f.read_text(encoding="utf-8"))
+            f.write_text(t, encoding="utf-8")
+    finally:
+        g.update(keep)
+
+
 def main():
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -596,7 +714,9 @@ def main():
     for slug in CATEGORY_OF:
         folder = "work" if any(slug == w[0] for c in COMPANIES for w in c["work"]) else "projects"
         (OUT / folder / f"{slug}.html").write_text(redirect(exp_link(slug, "../")), encoding="utf-8")
-    print(f"빌드 완료 → {OUT}")
+    for key, v in VERSIONS.items():
+        build_version(key, v)
+    print(f"빌드 완료 → {OUT} (+ {', '.join(VERSIONS)})")
 
 
 if __name__ == "__main__":
