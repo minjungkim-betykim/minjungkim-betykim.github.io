@@ -599,7 +599,7 @@ VERSIONS = {
     "growth": dict(
         title="김민정 | 그로스·퍼포먼스 마케터 포트폴리오",
         order=["growth", "insight", "contents", "influencer", "service", "brand", "strategy"],
-        hide={"writing", "youtube", "imc-peacock", "imc-apr"},
+        hide={"writing", "youtube", "imc-peacock", "imc-apr", "service-banksalad", "tm"},
         intro0="데이터로 고객의 행동을 읽고, 전환으로 이어지는 캠페인을 설계합니다. 퍼포먼스 광고와 CRM 캠페인을 운영하며 퍼널 단계별 이탈 지점을 찾고, A/B 테스트로 메시지와 타깃을 개선해 왔습니다.",
         lead="고객 데이터에서 기회를 찾고, 광고와 CRM으로 실행하며, 전환 지표로 성과를 개선합니다.",
         strengths=[2, 0, 1],
