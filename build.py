@@ -36,7 +36,7 @@ COMPANIES = [
         "intro": "휴대폰 · 자녀 · 해외여행 보험 상품의 마케팅을 담당했습니다. CRM 메시지 기획부터 광고 성과 분석, 인플루언서 협업까지 타깃과 매체별 성과를 바탕으로 전략을 세우고 실행했습니다.",
         "work": [
             ("kpi-crm", "💬", "CRM 메시지 운영", "타깃 세분화와 A/B 테스트로 휴대폰·자녀보험 전환 개선"),
-            ("kpi-influencer", "💃🏻", "인플루언서 협업 w. 잇섭", "208만 조회 협업 콘텐츠를 광고·CRM으로 확장"),
+            ("kpi-influencer", "💃🏻", "인플루언서 협업", "208만 조회 협업 콘텐츠를 광고·CRM으로 확장"),
             ("kpi-research", "🗒️", "리서치 & 마케팅 인사이트", "시장·소비자·경쟁사 리서치로 타깃 전략 도출"),
             ("kpi-voc", "👁️", "VOC 모니터링", "반복되는 고객 목소리에서 상품 개선 기회 발견"),
             ("kpi-viral", "🗣️", "커뮤니티 바이럴 운영", "해외장기체류·휴대폰·자녀보험 커뮤니티 바이럴과 전환 기여 검증"),
@@ -107,7 +107,7 @@ TOC = [
         ("voc", "VOC 모니터링·분석", ["kpi-voc"]),
     ]),
     ("influencer", "Influencer Marketing", [
-        ("influencer-kr", "IT 유튜버 잇섭 협업", ["kpi-influencer"]),
+        ("influencer-kr", "인플루언서 협업", ["kpi-influencer"]),
     ]),
     ("contents", "Content Marketing", [
         ("viral", "커뮤니티 바이럴", ["kpi-viral"]),
