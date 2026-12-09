@@ -603,3 +603,4 @@ html.safari.snap .foot { scroll-snap-align: end; }
 /* 이미지 캡션: 제목 한 줄 + 회색 설명 */
 .prose figcaption.cap2 b { display: block; color: var(--ink); }
 .prose figcaption.cap2 span { display: block; margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--muted); }
+.prose .gallery > .video { width: 100%; max-width: none; margin: 0; }
