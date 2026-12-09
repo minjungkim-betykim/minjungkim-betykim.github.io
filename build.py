@@ -637,7 +637,7 @@ VERSIONS = {
             ("카카오페이손해보험", "perf-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo",
              ("KakaoPay Insurance", "CRM Promotion", "blue"), "휴대폰보험 프로모션", "CRM Mkt"),
             ("카카오페이손해보험", "https://i.ytimg.com/vi/teUTpVh-vGE/maxresdefault.jpg", "잇섭 협업 소재, Meta 배너 14개 중 클릭률·체결률 2위", "kpi-influencer", "",
-             ("KakaoPay Insurance × 잇섭", "Creator Collab", "warm"), "IT 유튜버 잇섭 협업", "Influencer · Meta Ads"),
+             ("KakaoPay Insurance × 잇섭", "Creator Collab", "warm"), "인플루언서 협업", "Influencer · Meta Ads"),
         ],
         results=lambda R: [R[1], R[0], ("Creative Testing", [
             _r("CPA 약 13%↓", "‘번거로움 해소’ USP를 담은 No scale 영상, Before & After 이미지 소재 대비", "pilyze-paid-ads", "", ("down", 13)),
