@@ -624,16 +624,6 @@ html.safari.snap .foot { scroll-snap-align: end; }
 .wk .cover.has-img em, .wk .cover.has-img .cv-word { position: relative; z-index: 1; color: #fff; }
 .wk .cover.has-img em { position: absolute; color: rgba(255,255,255,.75); }
 .prose table + .tbl-note { margin-top: -14px; margin-bottom: 24px; }
-
-/* 지표별 위닝 소재 (CRM 수족구) */
-.prose .win-head { margin: 28px 0 18px; font-size: 15px; font-weight: 600; color: var(--sub); }
-.prose .winners { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 0 0 28px; }
-.prose .win figure { margin: 0; }
-.prose .win img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
-.prose .win-cap { margin: 12px 0 0; min-height: 3em; font-size: 15px; font-weight: 700; line-height: 1.5; letter-spacing: -0.02em; }
-.prose .win-stat { margin-top: 14px; padding-top: 16px; border-top: 2px solid var(--ink); }
-.prose .win-stat em { display: block; font-style: normal; font-size: 14px; font-weight: 600; color: var(--muted); }
-.prose .win-stat b { display: block; margin: 6px 0 4px; font-size: 38px; font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
-.prose .win-stat b.hi { color: #1f4fe0; }
-.prose .win-stat span { display: block; font-size: 14px; color: var(--sub); }
-.prose .win-note { margin: 10px 0 0; font-size: 12px; color: var(--muted); line-height: 1.5; }
+/* 성과 박스 위 소재 이미지 */
+.kpis-img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 14px; border-radius: 8px; border: 1px solid var(--line); }
+.kpis + .tbl-note { margin-top: -14px; margin-bottom: 24px; }
