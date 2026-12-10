@@ -152,8 +152,8 @@ META = {
          "카카오 모먼트·GA4로 발송 성과와 퍼널 분석, 저효율 소재 교체와 고효율 타깃·메시지 확대",
          "상품 페이지 유입 후 미가입 고객 대상 행동 기반 리타겟팅 캠페인 운영"],
         [("2.7배", "휴대폰보험 프로모션 매출 성장에 기여", "직전 프로모션 대비"),
-         ("약 41%", "초중학생보험 체결 중 CRM 기여 (8/12~24)", "전체 14개 B2C 채널 중 체결 수 1위"),
-         ("8.22%", "폴드·플립8 소구점 테스트 최고 체결률", "‘수리비 90%’ 소재")]),
+         ("약 41%", "초중학생보험 체결 중 CRM 기여\n(8/12~24)", "전체 14개 B2C 채널 중 체결 수 1위"),
+         ("일 최고 체결", "휴대폰보험 프로모션 기간 중\nCRM 채널 일 최고 체결수 달성", "")]),
     "kpi-research": (
         ["시장·소비자·자사 고객·경쟁사 리서치",
          "초중학생보험 고객 서베이 문항·응답 구조 설계와 분석",
@@ -429,8 +429,8 @@ def viz_html(v):
     kind = v[0]
     if kind == "x":
         n = v[1]
-        return (f'<div class="vz vz-bars"><p><em>이전</em><i style="--w:{100 / n:.1f}%"></i><s>1</s></p>'
-                f'<p class="on"><em>이후</em><i style="--w:100%"></i><s>{n:g}배</s></p></div>')
+        return (f'<div class="vz vz-bars"><p><em>{e(v[2]) if len(v) > 2 else "이전"}</em><i style="--w:{100 / n:.1f}%"></i><s>1</s></p>'
+                f'<p class="on"><em>{e(v[3]) if len(v) > 3 else "이후"}</em><i style="--w:100%"></i><s>{n:g}배</s></p></div>')
     if kind == "down":
         n = v[1]
         return (f'<div class="vz vz-bars"><p><em>기존</em><i style="--w:100%"></i><s>100</s></p>'
@@ -455,7 +455,7 @@ def render_about():
     results = "".join(
         f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3>'
         + '<p class="ab-go">' + "".join(f'<a href="{exp_link(sl)}">{e(exp_label(sl))} →</a>' for sl in dict.fromkeys(x[4][0] for x in items)) + '</p><ul>'
-        + "".join(f'<li><b>{e(n)}</b>{viz_html(v) or (pad if any(viz_html(x[3]) for x in items) else "")}<span>{e(t)}</span></li>' for n, t, c, v, _ in items)
+        + "".join(f'<li><b>{e(n)}</b>{viz_html(v) or (pad if any(viz_html(x[3]) for x in items) else "")}<span>{e(t).replace(chr(10), "<br>")}</span></li>' for n, t, c, v, _ in items)
         + "</ul></div>"
         for i, (kind, items) in enumerate(RESULTS, 1)
     )
@@ -642,7 +642,7 @@ VERSIONS = {
         ],
         results=lambda R: [R[1], R[0], ("Creative Testing", [
             _r("CPA 약 13%↓", "‘번거로움 해소’ USP를 담은 No scale 영상, Before & After 이미지 소재 대비", "pilyze-paid-ads", "", ("down", 13)),
-            _r("8.22%", "폴드·플립8 소구점 테스트 최고 체결률, ‘수리비 90%’ 소재", "kpi-crm", "", ("rate", 8.22)),
+            _r("일 최고 체결 달성", "휴대폰보험 프로모션 기간 중\nCRM 채널 일 최고 체결수 달성", "kpi-crm"),
             _r("2위", "잇섭 협업 콘텐츠로 만든 Meta 배너, 14개 소재 중 클릭률·체결률", "kpi-influencer"),
         ])],
     ),

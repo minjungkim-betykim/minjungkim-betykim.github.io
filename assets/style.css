@@ -623,3 +623,4 @@ html.safari.snap .foot { scroll-snap-align: end; }
 .wk:hover .cover.has-img::after { background: rgba(10,10,10,.5); }
 .wk .cover.has-img em, .wk .cover.has-img .cv-word { position: relative; z-index: 1; color: #fff; }
 .wk .cover.has-img em { position: absolute; color: rgba(255,255,255,.75); }
+.prose table + .tbl-note { margin-top: -14px; margin-bottom: 24px; }
