@@ -83,7 +83,7 @@ def exp_link(slug, root="", anchor=""):
 
 # 홈 'Work' 카드 3장: (회사 이름, 이미지, 카드 제목, 연결할 경험 slug, 페이지 안 위치) — 이미지는 assets/img/ 파일명만 바꾸면 교체됨
 HOME_WORK = [
-    ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo"),
+    ("카카오페이손해보험", "home-kpi", "휴대폰보험 프로모션, 전년 동기 대비 매출 2.7배", "kpi-crm", "crm-promo"),
     ("카카오벤처스", "home-kv", "CVC 브랜딩 캠페인, ‘투자받고 싶은 CVC’ 1위", "kv-branding", ""),
     ("필라이즈", "home-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", ""),
 ]
@@ -151,7 +151,7 @@ META = {
         ["타깃별 메시지 소구점 기획과 A/B 테스트 설계",
          "카카오 모먼트·GA4로 발송 성과와 퍼널 분석, 저효율 소재 교체와 고효율 타깃·메시지 확대",
          "상품 페이지 유입 후 미가입 고객 대상 행동 기반 리타겟팅 캠페인 운영"],
-        [("2.7배", "휴대폰보험 프로모션 매출 성장에 기여", "직전 프로모션 대비"),
+        [("2.7배", "휴대폰보험 프로모션 매출 성장에 기여", "전년 동기 대비"),
          ("약 41%", "초중학생보험 체결 중 CRM 기여\n(8/12~24)", "전체 14개 B2C 채널 중 체결 수 1위"),
          ("일 최고 체결", "휴대폰보험 프로모션 기간 중\nCRM 채널 일 최고 체결수 달성", "")]),
     "kpi-research": (
@@ -216,7 +216,7 @@ STRENGTHS = [
 RESULTS_LEAD = "소비자의 반응을 분석해 기회를 발견하고, 적합한 콘텐츠와 캠페인을 실행하며, 데이터로 성과를 개선합니다."
 RESULTS = [
     ("CRM & Campaign", [
-        ("매출 2.7배", "휴대폰보험 프로모션에서 이전 프로모션 대비 매출 성장에 기여", "카카오페이손해보험", ("x", 2.7), ("kpi-crm", "crm-promo")),
+        ("매출 2.7배", "휴대폰보험 프로모션에서 전년 동기 대비 매출 성장에 기여", "카카오페이손해보험", ("x", 2.7, "전년", "올해"), ("kpi-crm", "crm-promo")),
         ("CPA 약 30%↓", "시즌성 CRM 캠페인 개선으로 기존 캠페인 대비 절감", "카카오페이손해보험", ("down", 30), ("kpi-crm", "")),
         ("CTR 17%+", "고객 세그먼트별 메시지 최적화로 CRM 메시지 클릭률 달성", "카카오페이손해보험", ("rate", 17), ("kpi-crm", "")),
     ]),
@@ -636,7 +636,7 @@ VERSIONS = {
             # (회사, 이미지, 한 줄 설명, 링크, 앵커, 커버(키커, 키워드, 톤), 제목, 태그)
             ("필라이즈", "perf-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", "",
              ("Pillyze · North America", "Performance Ads", "violet"), "필라이즈 북미 광고", "Performance Mkt"),
-            ("카카오페이손해보험", "perf-kpi", "휴대폰보험 프로모션, 직전 대비 매출 2.7배", "kpi-crm", "crm-promo",
+            ("카카오페이손해보험", "perf-kpi", "휴대폰보험 프로모션, 전년 동기 대비 매출 2.7배", "kpi-crm", "crm-promo",
              ("KakaoPay Insurance", "CRM Promotion", "blue"), "휴대폰보험 프로모션", "CRM Mkt"),
             ("카카오페이손해보험", "https://i.ytimg.com/vi/teUTpVh-vGE/maxresdefault.jpg", "잇섭 협업 소재, Meta 배너 14개 중 클릭률·체결률 2위", "kpi-influencer", "",
              ("KakaoPay Insurance × 잇섭", "Creator Collab", "warm"), "인플루언서 협업", "Influencer · Meta Ads"),
