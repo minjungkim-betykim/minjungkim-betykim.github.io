@@ -329,6 +329,7 @@ FOOTER = f"""<footer class="foot" id="contact" data-theme="dark" data-snap>
   <p class="big">다음 성장의 답도,<br><span>고객의 행동에서 함께 찾고 싶습니다.</span></p>
   <ul class="links">
     <li><a class="main" href="mailto:{SITE['email']}">메일 보내기 <small>{SITE['email']}</small></a></li>
+    <li><a class="main" href="sms:{ABOUT_PROFILE['phone'].replace('-', '')}">문자 보내기 <small>{ABOUT_PROFILE['phone']}</small></a></li>
   </ul>
   <p class="copy">© 2026 {SITE['name']} · 이 블로그는 PC 화면에 최적화되어 있습니다.</p>
 </footer>"""
