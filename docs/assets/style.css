@@ -627,3 +627,10 @@ html.safari.snap .foot { scroll-snap-align: end; }
 /* 성과 박스 위 소재 이미지 */
 .kpis-img img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; margin-bottom: 14px; border-radius: 8px; border: 1px solid var(--line); }
 .kpis + .tbl-note { margin-top: -14px; margin-bottom: 24px; }
+
+/* 표 안 가로 막대 (서베이 결과) */
+.prose table.hbars td:first-child { width: 38%; }
+.prose .bar-cell { display: flex; align-items: center; gap: 12px; }
+.prose .hb { display: block; height: 10px; width: calc(var(--w) * 0.7); border-radius: 5px; background: #d9d9de; }
+.prose .hb.on { background: var(--ink); }
+.prose .bar-cell em { font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
