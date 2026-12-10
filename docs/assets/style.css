@@ -634,3 +634,8 @@ html.safari.snap .foot { scroll-snap-align: end; }
 .prose .hb { display: block; height: 10px; width: calc(var(--w) * 0.7); border-radius: 5px; background: #d9d9de; }
 .prose .hb.on { background: var(--ink); }
 .prose .bar-cell em { font-style: normal; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* 쿼리량 비교 표 두 개의 열 위치 통일 */
+.prose table.qtbl { table-layout: fixed; }
+.prose table.qtbl th:nth-child(1) { width: 24%; }
+.prose table.qtbl th:nth-child(2) { width: 28%; }
