@@ -639,3 +639,11 @@ html.safari.snap .foot { scroll-snap-align: end; }
 .prose table.qtbl { table-layout: fixed; }
 .prose table.qtbl th:nth-child(1) { width: 24%; }
 .prose table.qtbl th:nth-child(2) { width: 28%; }
+.ab-profile a.ab-pdf { margin-top: 0; padding: 6px 14px; font-size: 13px; border-radius: 999px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; }
+.ab-profile a.ab-pdf:hover { background: #333; color: #fff; }
+
+/* Key Results 간결형 (퍼포먼스 버전): 숫자 + 한 줄, 2칸 */
+.ab-results.simple .ab-res ul { grid-template-columns: repeat(2, 1fr); }
+.ab-results.simple .ab-res li b { font-size: 26px; }
+.ab-results.simple .ab-res li { gap: 8px; padding: 22px 24px; }
+.ab-contact-row { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }

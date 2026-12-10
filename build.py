@@ -170,7 +170,7 @@ META = {
          "협업 콘텐츠 기반 CRM 메시지 기획·제작·발송"],
         [("208만", "협업 유튜브 콘텐츠 조회수", "2026.08.22 기준"),
          ("17.83%", "협업 콘텐츠 활용 CRM 클릭률", ""),
-         ("2위", "Meta 배너 소재 클릭률·체결률", "14개 소재 중")]),
+         ("2위", "Meta 배너 소재 클릭률·체결률", "10개 소재 중")]),
     "kpi-viral": (
         ["맘카페 지역별 커뮤니티 특성에 맞춘 정보성 바이럴 시나리오 기획",
          "리서치 기반 원고 방향 설정, 바이럴 대행사 3곳의 원고·일정 조율과 집행 관리",
@@ -315,7 +315,7 @@ def page(title, body, root="", description=None, active="", home=False, footer=T
   <nav>{nav}<a class="pill" href="{"#contact" if footer else root + "about.html#contact"}">연락하기</a></nav>
 </header>
 {body}
-{FOOTER if footer else MINI_FOOTER}
+{FOOTER.replace("<!--PDF-->", f'<li><a class="main" href="assets/files/{SITE["pdf"]}" target="_blank" rel="noopener">PDF 포트폴리오 보기 <small>새 탭에서 열기</small></a></li>' if SITE.get("pdf") else "") if footer else MINI_FOOTER}
 <script src="{root}assets/site.js?v={VER}"></script>
 </body>
 </html>
@@ -330,6 +330,7 @@ FOOTER = f"""<footer class="foot" id="contact" data-theme="dark" data-snap>
   <ul class="links">
     <li><a class="main" href="mailto:{SITE['email']}">메일 보내기 <small>{SITE['email']}</small></a></li>
     <li><a class="main" href="sms:{ABOUT_PROFILE['phone'].replace('-', '')}">문자 보내기 <small>{ABOUT_PROFILE['phone']}</small></a></li>
+    <!--PDF-->
   </ul>
   <p class="copy">© 2026 {SITE['name']} · 이 블로그는 PC 화면에 최적화되어 있습니다.</p>
 </footer>"""
@@ -456,7 +457,7 @@ def render_about():
     results = "".join(
         f'<div class="ab-res"><h3><i>{i:02d}</i>{e(kind)}</h3>'
         + '<p class="ab-go">' + "".join(f'<a href="{exp_link(sl)}">{e(exp_label(sl))} →</a>' for sl in dict.fromkeys(x[4][0] for x in items)) + '</p><ul>'
-        + "".join(f'<li><b>{e(n)}</b>{viz_html(v) or (pad if any(viz_html(x[3]) for x in items) else "")}<span>{e(t).replace(chr(10), "<br>")}</span></li>' for n, t, c, v, _ in items)
+        + "".join(f'<li><b>{e(n)}</b>{"" if SITE.get("simple_results") else (viz_html(v) or (pad if any(viz_html(x[3]) for x in items) else ""))}<span>{e(t).replace(chr(10), "<br>")}</span></li>' for n, t, c, v, _ in items)
         + "</ul></div>"
         for i, (kind, items) in enumerate(RESULTS, 1)
     )
@@ -468,6 +469,7 @@ def render_about():
         for d, c, t, x in ABOUT_EXPERIENCE
     )
     tel = P["phone"].replace("-", "")
+    pdf_link = f'<a class="ab-pdf" href="assets/files/{SITE["pdf"]}" target="_blank" rel="noopener">PDF 포트폴리오 보기 →</a>' if SITE.get("pdf") else ""
     body = f"""
 <main class="about">
   <h1 class="page-title flush">About me</h1>
@@ -482,7 +484,7 @@ def render_about():
   </section>
 
   <section class="ab-sec"><h2>Core Skills</h2><ol class="ab-strengths ab-flow">{strengths}</ol></section>
-  <section class="ab-sec"><h2>Key Results</h2><p class="ab-lead">{e(RESULTS_LEAD)}</p><div class="ab-results">{results}</div></section>
+  <section class="ab-sec"><h2>Key Results</h2><p class="ab-lead">{e(RESULTS_LEAD)}</p><div class="ab-results{" simple" if SITE.get("simple_results") else ""}">{results}</div></section>
   <section class="ab-sec"><h2>Experience</h2><ul class="ab-exp">{exp}</ul></section>
 </main>
 """
@@ -629,7 +631,8 @@ VERSIONS = {
         toc=[("growth", "Performance Marketing", ["ad-creative", "crm"]),
              ("contents", "Data-driven Content", ["viral", "influencer-kr", "brand-content"]),
              ("insight", "Consumer Insight", ["research", "voc"])],
-        intro0="제품의 USP에서 광고 소재의 가설을 세우고, 데이터로 검증해 전환 효율을 높입니다. Meta·Google Ads 퍼포먼스 광고와 CRM 캠페인을 운영하며 이미지·영상(AI 생성 영상 포함) 소재를 기획·제작하고, 소재별 성과를 근거로 유지·중단·확장을 판단해 왔습니다.",
+        intro0="제품의 USP에서 광고 소재의 가설을 세우고, 데이터로 검증해 전환 효율을 높입니다.\nMeta·Google Ads 퍼포먼스 광고와 CRM 캠페인을 운영하며 이미지·영상(AI 생성 영상 포함) 소재를 기획·제작하고,\n소재별 성과를 근거로 유지·중단·확장을 판단해 왔습니다.",
+        pdf="minjung-kim-performance-portfolio.pdf",
         lead="제품 USP로 소재를 기획하고, 광고와 CRM으로 실행하며, 데이터로 효율을 개선합니다.",
         strengths=[2, 1, 0],
         home=[
@@ -638,14 +641,24 @@ VERSIONS = {
              ("Pillyze · North America", "Performance Ads", "violet"), "필라이즈 북미 광고", "Performance Mkt"),
             ("카카오페이손해보험", "perf-kpi", "휴대폰보험 프로모션, 전년 동기 대비 매출 2.7배", "kpi-crm", "crm-promo",
              ("KakaoPay Insurance", "CRM Promotion", "blue"), "휴대폰보험 프로모션", "CRM Mkt"),
-            ("카카오페이손해보험", "https://i.ytimg.com/vi/teUTpVh-vGE/maxresdefault.jpg", "잇섭 협업 소재, Meta 배너 14개 중 클릭률·체결률 2위", "kpi-influencer", "",
+            ("카카오페이손해보험", "https://i.ytimg.com/vi/teUTpVh-vGE/maxresdefault.jpg", "잇섭 협업 소재, Meta 배너 10개 중 클릭률·체결률 2위", "kpi-influencer", "",
              ("KakaoPay Insurance × 잇섭", "Creator Collab", "warm"), "인플루언서 협업", "Influencer · Meta Ads"),
         ],
-        results=lambda R: [R[1], R[0], ("Creative Testing", [
-            _r("CPA 약 13%↓", "‘번거로움 해소’ USP를 담은 No scale 영상, Before & After 이미지 소재 대비", "pilyze-paid-ads", "", ("down", 13)),
-            _r("일 최고 체결 달성", "휴대폰보험 프로모션 기간 중\nCRM 채널 일 최고 체결수 달성", "kpi-crm"),
-            _r("2위", "잇섭 협업 콘텐츠로 만든 Meta 배너, 14개 소재 중 클릭률·체결률", "kpi-influencer"),
-        ])],
+        simple_results=True,
+        results=lambda R: [
+            ("Performance Marketing", [
+                _r("첫 유료 전환", "필라이즈 북미 퍼포먼스 광고로 첫 유료 전환 유저 확보", "pilyze-paid-ads"),
+                _r("CPA 목표 조기 달성", "1월 말 목표였던 Trial 기준 CPA를 1월 2주차에 달성", "pilyze-paid-ads"),
+            ]),
+            ("CRM & Campaign", [
+                _r("매출 2.7배", "휴대폰보험 프로모션, 전년 동기 대비 매출 성장에 기여", "kpi-crm", "crm-promo"),
+                _r("체결 기여 약 41%", "초중학생보험 캠페인 기간 체결 중 CRM 기여, 14개 B2C 채널 중 체결 수 1위", "kpi-crm", "crm-school"),
+            ]),
+            ("Creative Testing", [
+                _r("CPA 약 13%↓", "USP(‘AI 기능으로 식단관리로 인한 번거로움 해소’)를 담은 영상 소재, 이미지 소재 대비", "pilyze-paid-ads"),
+                _r("10개 중 2위", "잇섭 협업 콘텐츠로 만든 Meta 배너, 클릭률·체결률 모두 2위", "kpi-influencer"),
+            ]),
+        ],
     ),
     "content": dict(
         title="김민정 | 콘텐츠 마케터 포트폴리오",
@@ -727,7 +740,7 @@ def build_version(key, v):
         g["RESULTS_LEAD"] = v.get("lead", keep["RESULTS_LEAD"])
         g["STRENGTHS"] = [keep["STRENGTHS"][i] for i in v["strengths"]] if "strengths" in v else keep["STRENGTHS"]
         g["ABOUT_INTRO"] = [v.get("intro0", keep["ABOUT_INTRO"][0])] + keep["ABOUT_INTRO"][1:]
-        g["SITE"] = dict(keep["SITE"], title=v.get("title", keep["SITE"]["title"]))
+        g["SITE"] = dict(keep["SITE"], title=v.get("title", keep["SITE"]["title"]), pdf=v.get("pdf"), simple_results=v.get("simple_results", False))
         (g["OUT"] / "experience").mkdir(parents=True)
         (g["OUT"] / "index.html").write_text(render_index(), encoding="utf-8")
         (g["OUT"] / "about.html").write_text(render_about(), encoding="utf-8")
