@@ -382,7 +382,7 @@ def render_index():
 
 <section class="teaser" data-theme="dark" data-snap>
   <p class="label">About this blog</p>
-  <h2 class="lt-anim">Growth lives in behavior.</h2>
+  <h2 class="lt-anim">{e(SITE.get("teaser", "Growth lives in behavior."))}</h2>
 </section>
 
 <section class="words" data-theme="dark" data-snap>
@@ -660,20 +660,32 @@ VERSIONS = {
             ]),
         ],
     ),
-    "content": dict(
-        title="김민정 | 콘텐츠 마케터 포트폴리오",
+    # 디지털 마케팅 버전 (예전 주소 /content/ → /digital/ 로 자동 이동)
+    "digital": dict(
+        alias="content",
+        title="김민정 | 디지털 마케터 포트폴리오",
+        description="브랜드 채널 운영부터 콘텐츠 기획, 인플루언서 협업까지. 고객의 반응에서 이야기를 찾아 채널에 맞게 전하는 디지털 마케터 김민정의 포트폴리오입니다.",
+        teaser="Content that moves people.",
         order=["contents", "brand", "influencer", "insight", "growth", "strategy", "service"],
-        hide={"service-banksalad", "tm"},
+        # (새 세부 항목 id, 이름, 가져올 세부 항목 id) 처럼 쓰면 기존 본문을 새 이름의 페이지로 만듦
+        toc=[("brand", "Brand Content & Channel", ["brand-content", ("brand-channel", "브랜드 채널 운영", "writing")]),
+             ("influencer", "Influencer & Viral", ["influencer-kr", "viral"]),
+             ("growth", "Performance Marketing", ["ad-creative", "crm"]),
+             ("insight", "Consumer Insight", ["voc", "research"])],
         intro0="고객이 반응하는 이야기를 찾아 콘텐츠로 만들고, 데이터로 다듬습니다. 브랜딩 콘텐츠, 인플루언서 협업, 커뮤니티 바이럴을 기획·운영하며 채널마다 반응하는 요소를 찾아 포맷과 메시지를 개선해 왔습니다.",
         lead="고객의 반응에서 이야기를 찾고, 채널에 맞는 콘텐츠로 실행하며, 데이터로 성과를 개선합니다.",
         strengths=[1, 0, 2],
         home=[
-            ("카카오벤처스", "home-kv", "CVC 브랜딩 캠페인, ‘투자받고 싶은 CVC’ 1위", "kv-branding", ""),
-            ("카카오페이손해보험", "kpi-its-meta", "IT 유튜버 잇섭 협업, 208만 조회 콘텐츠를 광고·CRM으로 확장", "kpi-influencer", ""),
-            ("카카오페이손해보험", "home-kpi", "해외장기체류보험 바이럴, 확산일 일 체결 약 32%↑", "kpi-viral", ""),
+            ("카카오벤처스", "home-kv", "CVC 브랜딩 캠페인, ‘투자받고 싶은 CVC’ 1위", "kv-branding", "",
+             ("Kakao Ventures", "Brand Content", "violet"), "브랜딩 콘텐츠", "Brand Content"),
+            ("카카오페이손해보험", "https://i.ytimg.com/vi/teUTpVh-vGE/maxresdefault.jpg", "잇섭 협업 소재, Meta 배너 10개 중 클릭률·체결률 2위", "kpi-influencer", "",
+             ("KakaoPay Insurance × 잇섭", "Creator Collab", "warm"), "인플루언서 협업", "Influencer · Meta Ads"),
+            ("카카오페이손해보험", "home-kpi", "해외장기체류보험 바이럴, 확산일 일 체결 약 32%↑", "kpi-viral", "",
+             ("KakaoPay Insurance", "Community Viral", "blue"), "커뮤니티 바이럴", "Viral Mkt"),
         ],
+        simple_results=True,
         results=lambda R: [
-            ("Content Marketing", [
+            ("Brand Content & Channel", [
                 ("조회수 3.6배", "스타트업·테크 콘텐츠 기획으로 평균 콘텐츠 조회수 대비 기록", "", ("x", 3.6), ("kv-branding", "")),
                 ("좋아요 최대 3배", "썸네일 소재 기준을 개선한 인스타그램 콘텐츠, 평균 콘텐츠 대비", "", ("x", 3), ("kv-branding", "")),
                 R[2][1][1],
@@ -683,7 +695,10 @@ VERSIONS = {
                 _r("17.83%", "협업 콘텐츠를 활용한 CRM 메시지 클릭률", "kpi-influencer", "", ("rate", 17.83)),
                 _r("약 32%↑", "최고 반응 바이럴 콘텐츠 확산일, 해외장기체류보험 일 체결 (캠페인 기간 일평균 대비)", "kpi-viral"),
             ]),
-            R[0],
+            ("CRM & Campaign", [  # 퍼포먼스 버전과 같은 문구
+                _r("매출 2.7배", "휴대폰보험 프로모션, 전년 동기 대비 매출 성장에 기여", "kpi-crm", "crm-promo"),
+                _r("체결 기여 약 41%", "초중학생보험 캠페인 기간 체결 중 CRM 기여, 14개 B2C 채널 중 체결 수 1위", "kpi-crm", "crm-school"),
+            ]),
         ],
     ),
     "pr": dict(
@@ -729,9 +744,10 @@ def build_version(key, v):
         g["HIDE"] = set(v.get("hide", ()))
         if "toc" in v:  # 목차를 직접 묶은 버전: 나머지 세부 항목은 숨김 분야로 뒤에 붙여 페이지만 만들어 둠
             sub = {sid: (sid, label, slugs) for _, _, ss in keep["TOC"] for sid, label, slugs in ss}
-            used = [sid for _, _, ids in v["toc"] for sid in ids]
+            pick = lambda i: sub[i] if isinstance(i, str) else (i[0], i[1], sub[i[2]][2])  # (새 id, 새 이름, 원래 id)
+            used = [i for _, _, ids in v["toc"] for i in ids if isinstance(i, str)]
             rest = [sid for sid in sub if sid not in used]
-            g["TOC"] = [(cid, name, [sub[i] for i in ids]) for cid, name, ids in v["toc"]] + [
+            g["TOC"] = [(cid, name, [pick(i) for i in ids]) for cid, name, ids in v["toc"]] + [
                 (cid + "-etc", name, [x for x in ss if x[0] in rest]) for cid, name, ss in keep["TOC"] if any(x[0] in rest for x in ss)]
             g["HIDE"] = set(rest)
         g["NAV"] = [("about", "About me", "about.html"), ("work", "Experience", f"experience/{g['TOC'][0][2][0][0]}.html")]
@@ -740,7 +756,8 @@ def build_version(key, v):
         g["RESULTS_LEAD"] = v.get("lead", keep["RESULTS_LEAD"])
         g["STRENGTHS"] = [keep["STRENGTHS"][i] for i in v["strengths"]] if "strengths" in v else keep["STRENGTHS"]
         g["ABOUT_INTRO"] = [v.get("intro0", keep["ABOUT_INTRO"][0])] + keep["ABOUT_INTRO"][1:]
-        g["SITE"] = dict(keep["SITE"], title=v.get("title", keep["SITE"]["title"]), pdf=v.get("pdf"), simple_results=v.get("simple_results", False))
+        g["SITE"] = dict(keep["SITE"], title=v.get("title", keep["SITE"]["title"]), pdf=v.get("pdf"), simple_results=v.get("simple_results", False),
+                         **{k: v[k] for k in ("description", "teaser") if k in v})
         (g["OUT"] / "experience").mkdir(parents=True)
         (g["OUT"] / "index.html").write_text(render_index(), encoding="utf-8")
         (g["OUT"] / "about.html").write_text(render_about(), encoding="utf-8")
@@ -774,6 +791,13 @@ def main():
         (OUT / folder / f"{slug}.html").write_text(redirect(exp_link(slug, "../")), encoding="utf-8")
     for key, v in VERSIONS.items():
         build_version(key, v)
+        if v.get("alias"):  # 예전 주소(docs/<alias>/…) → 새 주소로 자동 이동 (#위치 유지)
+            for f in (OUT / key).rglob("*.html"):
+                rel = f.relative_to(OUT / key)
+                to = "../" * len(rel.parts) + f"{key}/{rel.as_posix()}"
+                dst = OUT / v["alias"] / rel
+                dst.parent.mkdir(parents=True, exist_ok=True)
+                dst.write_text(redirect(to).replace("</head>", f'<script>location.replace("{to}"+location.hash)</script></head>'), encoding="utf-8")
     print(f"빌드 완료 → {OUT} (+ {', '.join(VERSIONS)})")
 
 
