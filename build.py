@@ -343,6 +343,11 @@ MINI_FOOTER = """<footer class="mini-foot">
 </footer>"""
 
 
+# 홈 가운데 문단: ([줄, ...], 아래 한 줄) — 마지막 줄은 굵게
+WORDS = (["궁금한 건 그냥 넘기지 못합니다.", "왜 멈췄는지, 왜 떠났는지.", "답이 나올 때까지 데이터를 열고, 고치고, 다시 봅니다."],
+         "광고를 돌릴 때도, CRM을 운영할 때도, 콘텐츠를 만들 때도 일하는 방식은 같았습니다.")
+
+
 def all_work():
     for c in COMPANIES:
         for w in c["work"]:
@@ -366,6 +371,8 @@ def render_index():
         return (f'<a class="wk" href="{href}"><span class="media"><img src="{src}" alt="" decoding="async"></span>'
                 f'<strong>{e(title)}</strong><span class="wk-meta"><b>{e(name)}</b> {e(team[name])}<time>{e(period[name])}</time></span></a>')
     work_cards = "".join(card(*w) for w in HOME_WORK)
+    lines, words_tail = SITE.get("words", WORDS)
+    words = "".join(f'<span class="line{" strong" if k == len(lines) - 1 else ""}">{e(x)}</span>' for k, x in enumerate(lines))
     cursor = ('<div class="cur-x" aria-hidden="true"><div class="cur-y"><div class="cur">'
               '<svg viewBox="0 0 26 26"><path d="M4 2.6v18.6l5-4.6 3.2 7 3-1.4-3.1-6.8 6.8-.4z" fill="#0a0a0a" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/></svg>'
               '<b>Minjung</b></div></div></div>')
@@ -381,13 +388,13 @@ def render_index():
 </section>
 
 <section class="teaser" data-theme="dark" data-snap>
-  <p class="label">About this blog</p>
+  <p class="label">{e(SITE.get("teaser_label", "About this blog"))}</p>
   <h2 class="lt-anim">{e(SITE.get("teaser", "Growth lives in behavior."))}</h2>
 </section>
 
 <section class="words" data-theme="dark" data-snap>
-  <p class="words-text"><span class="line">궁금한 건 그냥 넘기지 못합니다.</span><span class="line">왜 멈췄는지, 왜 떠났는지.</span><span class="line strong">답이 나올 때까지 데이터를 열고, 고치고, 다시 봅니다.</span></p>
-  <p class="words-tail">광고를 돌릴 때도, CRM을 운영할 때도, 콘텐츠를 만들 때도 일하는 방식은 같았습니다.</p>
+  <p class="words-text">{words}</p>
+  <p class="words-tail">{e(words_tail)}</p>
 </section>
 
 <section class="works" data-snap>
@@ -609,21 +616,70 @@ def _r(num, desc, slug, anchor="", viz=("none",)):
     return (num, desc, "", viz, (slug, anchor))
 
 VERSIONS = {
+    # 그로스 버전 (토스인컴 Marketing Manager (Growth) 지원용): 퍼포먼스 버전과 같은 형식·수치, CRM·퍼널 중심으로 재배치
     "growth": dict(
-        title="김민정 | 그로스·퍼포먼스 마케터 포트폴리오",
+        title="김민정 | 그로스 마케터 포트폴리오",
         order=["growth", "insight", "contents", "influencer", "service", "brand", "strategy"],
         # 목차 묶음을 새로 짬: (분야 id, 보여줄 이름, [세부 항목 id]) — 나머지 항목은 목차에서 숨김
-        toc=[("growth", "Growth Marketing", ["ad-creative", "crm"]),
-             ("contents", "Data-driven Content", ["viral", "influencer-kr", "brand-content"]),
-             ("insight", "Consumer Insight", ["research", "voc"])],
-        intro0="데이터로 고객의 행동을 읽고, 전환으로 이어지는 캠페인을 설계합니다. 퍼포먼스 광고와 CRM 캠페인을 운영하며 퍼널 단계별 이탈 지점을 찾고, A/B 테스트로 메시지와 타깃을 개선해 왔습니다.",
-        lead="고객 데이터에서 기회를 찾고, 광고와 CRM으로 실행하며, 전환 지표로 성과를 개선합니다.",
-        strengths=[2, 0, 1],
-        results=lambda R: R[:2] + [("Consumer Insight", [
-            _r("442명", "초중학생보험 고객 서베이를 설계해, 선호 1위 문구를 배너·상품 진입 페이지 메인 멘트로 활용", "kpi-research", "survey"),
-            _r("2건", "반복되는 VOC를 근거로 한 제안이 실제 서비스·프로모션 개선으로 이어짐", "kpi-voc"),
-            _r("약 41%", "초중학생보험 캠페인 기간 체결 중 CRM 기여, 전체 14개 B2C 채널 중 체결 수 1위", "kpi-crm", "crm-school", ("rate", 41)),
-        ])],
+        toc=[("growth", "Growth Marketing", ["crm", "ad-creative"]),
+             ("insight", "Consumer Insight", ["voc", "research"]),
+             ("contents", "Data-driven Content", ["influencer-kr", "viral", "brand-content"])],
+        teaser_label="Growth Marketing · CRM · Funnel",
+        words=(["어디서 이탈하는지 퍼널로 찾고,", "누구에게 무엇을 말할지 세그먼트로 정하고,", "체결·CPA로 판단해 다음 액션을 정합니다."],
+               "CRM으로 휴대폰보험 프로모션 매출 2.7배(전년 동기 대비), 퍼포먼스 광고로 북미 앱의 첫 유료 전환을 만들었습니다."),
+        intro=["고객을 세그먼트로 나누고, 전환으로 이어지는 CRM 캠페인을 설계합니다.\n퍼널 단계별 이탈 지점을 찾아 A/B 테스트로 메시지와 타깃을 개선하고,\n반복되는 VOC를 근거로 서비스·프로모션 개선을 제안해 왔습니다.",
+               "보험·헬스케어 앱·VC에서 CRM, 퍼포먼스 광고, 콘텐츠를 운영했습니다.\n체결·CPA·매출 같은 비즈니스 지표를 먼저 보고, 열람·클릭은 원인을 찾는 보조 지표로 씁니다."],
+        lead="고객을 세그먼트로 나누고, CRM과 광고로 실행하며, 퍼널 전환 지표로 성과를 개선합니다.",
+        skills=[
+            ("퍼널 진단과 성과 측정", "GA4·카카오 모먼트로 발송→열람→클릭→유입→체결 퍼널을 측정해 이탈 구간과 저효율 소재를 찾음"),
+            ("세그먼트·메시지 설계와 A/B 테스트", "연령·행동 기준 세그먼트별로 소구점을 나눠 테스트하고, 체결 효율을 기준으로 확대하거나 교체함"),
+            ("VOC·리서치 기반 개선 제안", "반복 VOC와 442명 서베이를 근거로 서비스·프로모션 개선을 제안, 제안 중 2건이 실제 변경으로 이어짐"),
+        ],
+        home=[
+            # (회사, 이미지, 한 줄 설명, 링크, 앵커, 커버(키커, 키워드, 톤), 제목, 태그) — 퍼포먼스 버전과 같은 카드 형식
+            ("카카오페이손해보험", "perf-kpi", "휴대폰보험 프로모션, 전년 동기 대비 매출 2.7배", "kpi-crm", "crm-promo",
+             ("KakaoPay Insurance", "CRM Promotion", "blue"), "휴대폰보험 프로모션", "CRM Mkt"),
+            ("필라이즈", "perf-pillyze", "북미 퍼포먼스 광고, 첫 유료 전환 확보", "pilyze-paid-ads", "",
+             ("Pillyze · North America", "Performance Ads", "violet"), "필라이즈 북미 광고", "Performance Mkt"),
+            ("카카오페이손해보험", "voc-premium-try", "반복 VOC 근거 제안 2건, 서비스·프로모션 변경으로 연결", "kpi-voc", "",
+             ("KakaoPay Insurance", "VOC → Product", "warm"), "VOC 기반 개선 제안", "Consumer Insight"),
+        ],
+        simple_results=True,
+        results=lambda R: [
+            ("CRM & Funnel", [  # 퍼포먼스 버전과 같은 문구
+                _r("매출 2.7배", "휴대폰보험 프로모션, 전년 동기 대비 매출 성장에 기여", "kpi-crm", "crm-promo"),
+                _r("체결 기여 약 41%", "초중학생보험 캠페인 기간 체결 중 CRM 기여, 14개 B2C 채널 중 체결 수 1위", "kpi-crm", "crm-school"),
+            ]),
+            ("Performance Marketing", [
+                _r("첫 유료 전환", "필라이즈 북미 퍼포먼스 광고로 첫 유료 전환 유저 확보", "pilyze-paid-ads"),
+                _r("CPA 목표 조기 달성", "1월 말 목표였던 Trial 기준 CPA를 1월 2주차에 달성", "pilyze-paid-ads"),
+                _r("CPA 약 13%↓", "USP(‘AI 기능으로 식단관리로 인한 번거로움 해소’)를 담은 영상 소재, 이미지 소재 대비", "pilyze-paid-ads"),
+            ]),
+            ("Consumer Insight", [
+                _r("442명 서베이", "초중학생보험 고객 서베이를 설계해, 선호 1위 문구를 카카오페이 앱 손보 탭 배너·상품 진입 페이지 메인 멘트로 적용", "kpi-research", "survey"),
+                _r("VOC 제안 2건 반영", "반복되는 VOC를 근거로 한 제안이 실제 서비스·프로모션 변경으로 이어짐", "kpi-voc"),
+            ]),
+        ],
+        # 경력 요약: 담당 범위 → 방법 → 결과 (기간은 그대로)
+        about_exp=[
+            ("2026.03 – 2026.09", "카카오페이손해보험", "그로스마케팅2팀",
+             "휴대폰·자녀보험 CRM 채널 단독 담당(카카오페이 앱 상품 페이지 랜딩) · 세그먼트별 소구점 A/B 테스트, GA4 퍼널 분석으로 소재 교체·확대, 미가입 고객 행동 기반 리타겟팅, 서베이 기반 손보 탭 배너 문구 선정 · 휴대폰보험 프로모션 매출 2.7배(전년 동기 대비), 초중학생보험 체결 CRM 기여 약 41%(14개 B2C 채널 중 체결 수 1위)"),
+            ("2025.12 – 2026.03", "Pillyze (mealo)", "글로벌 그로스마케팅팀",
+             "북미 타깃 AI 식단 관리 앱 퍼포먼스 광고 운영 · USP 기반 소재 가설 설계, Meta·Google Ads 소재 A/B 테스트와 CPA 기준 유지·중단·확장 제안, Amplitude로 유입→온보딩 이탈 구간 분석 · 광고 유입 첫 유료 전환 확보, Trial 기준 CPA 목표 조기 달성"),
+            ("2024.07 – 2025.01", "카카오벤처스", "커뮤니케이션팀",
+             "스타트업·투자 콘텐츠 기획·제작(유튜브·인스타그램·브런치) · IT·테크 트렌드와 SEO를 반영한 제목·썸네일 기획, 창업자 대상 설문 운영 · 썸네일 개선 콘텐츠 좋아요 최대 3배(평균 대비), 신규 브런치 시리즈 ‘VC와 친해지기’ 런칭"),
+        ],
+        # 상세 페이지 상단 Role·핵심 성과: 이 버전에서만 담당 범위 중심으로 바꿔 씀 (수치는 그대로)
+        meta={
+            "kpi-crm": (
+                ["휴대폰·자녀보험 CRM 채널 단독 담당(카카오페이 앱 상품 페이지 랜딩): 타깃 세그먼트, 메시지 소구점, A/B 테스트 설계",
+                 "카카오 모먼트·GA4로 발송→체결 퍼널 분석, 저효율 소재 교체와 고효율 타깃·메시지 확대",
+                 "상품 페이지 유입 후 미가입 고객 대상 행동 기반 리타겟팅 운영"],
+                META["kpi-crm"][1]),
+            "kpi-influencer": (META["kpi-influencer"][0],
+                               [META["kpi-influencer"][1][i] for i in (2, 1, 0)]),  # 체결과 가까운 지표 먼저
+            "kv-branding": ([*META["kv-branding"][0][:2], "패밀리 인터뷰 기획안 제작 (촬영 지원)"], META["kv-branding"][1]),
+        },
     ),
     "performance": dict(
         title="김민정 | 퍼포먼스 마케터 포트폴리오",
@@ -737,7 +793,7 @@ VERSIONS = {
 def build_version(key, v):
     """기본 데이터를 잠시 바꿔 docs/<key>/ 에 한 벌 더 만들고, 원래대로 돌려놓음"""
     g = globals()
-    keep = {k: g[k] for k in ("OUT", "TOC", "HIDE", "NAV", "HOME_WORK", "RESULTS", "RESULTS_LEAD", "STRENGTHS", "ABOUT_INTRO", "SITE")}
+    keep = {k: g[k] for k in ("OUT", "TOC", "HIDE", "NAV", "HOME_WORK", "RESULTS", "RESULTS_LEAD", "STRENGTHS", "ABOUT_INTRO", "SITE", "META", "ABOUT_EXPERIENCE")}
     try:
         g["OUT"] = keep["OUT"] / key
         g["TOC"] = sorted(keep["TOC"], key=lambda c: v["order"].index(c[0]))
@@ -755,9 +811,13 @@ def build_version(key, v):
         g["RESULTS"] = v["results"](keep["RESULTS"]) if "results" in v else keep["RESULTS"]
         g["RESULTS_LEAD"] = v.get("lead", keep["RESULTS_LEAD"])
         g["STRENGTHS"] = [keep["STRENGTHS"][i] for i in v["strengths"]] if "strengths" in v else keep["STRENGTHS"]
-        g["ABOUT_INTRO"] = [v.get("intro0", keep["ABOUT_INTRO"][0])] + keep["ABOUT_INTRO"][1:]
+        g["ABOUT_INTRO"] = v.get("intro") or [v.get("intro0", keep["ABOUT_INTRO"][0])] + keep["ABOUT_INTRO"][1:]
+        g["META"] = dict(keep["META"], **v.get("meta", {}))  # 이 버전에서만 바꿔 쓰는 역할·핵심 성과
+        g["ABOUT_EXPERIENCE"] = v.get("about_exp", keep["ABOUT_EXPERIENCE"])
+        if "skills" in v:  # 역량 문구를 통째로 바꿔 쓰는 버전
+            g["STRENGTHS"] = v["skills"]
         g["SITE"] = dict(keep["SITE"], title=v.get("title", keep["SITE"]["title"]), pdf=v.get("pdf"), simple_results=v.get("simple_results", False),
-                         **{k: v[k] for k in ("description", "teaser") if k in v})
+                         **{k: v[k] for k in ("description", "teaser", "teaser_label", "words") if k in v})
         (g["OUT"] / "experience").mkdir(parents=True)
         (g["OUT"] / "index.html").write_text(render_index(), encoding="utf-8")
         (g["OUT"] / "about.html").write_text(render_about(), encoding="utf-8")
