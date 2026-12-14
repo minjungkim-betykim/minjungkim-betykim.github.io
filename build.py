@@ -619,6 +619,7 @@ VERSIONS = {
     # 그로스 버전 (토스인컴 Marketing Manager (Growth) 지원용): 퍼포먼스 버전과 같은 형식·수치, CRM·퍼널 중심으로 재배치
     "growth": dict(
         title="김민정 | 그로스 마케터 포트폴리오",
+        pdf="minjung-kim-growth-portfolio.pdf",
         order=["growth", "insight", "contents", "influencer", "service", "brand", "strategy"],
         # 목차 묶음을 새로 짬: (분야 id, 보여줄 이름, [세부 항목 id]) — 나머지 항목은 목차에서 숨김
         toc=[("growth", "Growth Marketing", ["crm", "ad-creative"]),
